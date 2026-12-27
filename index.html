@@ -1,0 +1,3009 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>我的工作台</title>
+<meta name="description" content="个人的待办、打卡与随手记；内容端到端加密，只有自己看得见。">
+<meta name="theme-color" content="#f2eee4">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="我的工作台">
+<meta name="format-detection" content="telephone=no">
+<!-- pwa-links:start -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23f2eee4%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2718%27%20fill%3D%27%23cf5328%27%2F%3E%3Cpath%20d%3D%27M32%2014%20A18%2018%200%200%201%2032%2050%20Z%27%20fill%3D%27%23fdfbf6%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2718%27%20fill%3D%27none%27%20stroke%3D%27%2324221c%27%20stroke-width%3D%273.4%27%2F%3E%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0BAMAAADP4xsBAAAAMFBMVEX9+/b49vHy7uTw7unh3tW6t66UkYpraGLPUyhVU02nRyRTQDU5NjAuJh4kIhwkIRvssqk5AAAFcklEQVR42u2aXWgcVRSAv/nZbQJKt0lr0aehRlDxIU2DRASNKcEKPixNQGMQAiKlxZaFIilWZatCiwjGqtAiig+CLbSaJ600iXmo2GIa9qUm2p8MglBb2wyItMnuzviws2l+ZnbPnewiytyX2Z3Z/ThzzrnnnnvP0TZRr6ETo2N0jI7RMTpGx+gYHaNjdIz+D6BNqQht69o3N62duTE6e9mW/UUTbTiMrh3Wwhf33Uu5WqH17ldTS254x08IJDfWVf9J3/6GZfI88uTPV2uAbjn6zMqbdz17eWbV6JZDVqAit1ZlV0ObR6wQI229aK8KbRx98M6X2VvfNKxbxJ64ugoP0V/IlJ1icvYK7MPc3rzgLnP9dnT04x/44PM3bYB9AGbPoK+kqRcjKyRxonS9cWbKAWAEwL3w6V9PAbDh2nTEGKIPlq4TJ5e9eOGjnaUPg1ZE9GNpAG1icuWj432l1/owGtosKfriZNDD7/oBuLczEnobAH+OBT/9dg8A70Qxo/kFwN2fLb43sujzhWQHYP5qq0u9DcA7Gfq8eNCuLHYo2swCXK8wKfL7ARo6ldEdAMXhSnPi1BDA26poYwhgtGKQ8A4BNLYqojsAClVi23y2ktghaP0AwFi1aH8EYKOlhE6kBEL7YutpJXQ3wGT1pfUoQK8K2sgCRUFKMDcENLQqoNcAnJckG58AZBTQXYAnymOu2UCLHK1ngaIo+ypmgQZLjE6IPM+fkgBpMbobcIVJ4/ww0CNGDwCuNNf9umx2Cdq0ZE7trzeA3ilEJ8X+AZC3Q5QdhG4T+weANwRsEaI7gZvyjcXJkM1FANpIAzk5eh5IWCK0Bni2HF2wARk6qaRqX9kDInSbmqrhe+B+EdoCbBX0NV+L1dFpwFFBu+WwUw2tW2pWhIIDhiVAayoBpGTHz4GURGrAU9uNOwpoxWEDrQJQQtX3St7XKUAr+x4UgCYBOqWuEDfQsYPRjhraE6IjDE+YLKSioaVS2/WR2lKXuiifIJ4q26mb1DgyqVPRvET7d08nnVr5tr5axysr0ZUpRIuArtNxrYFMalvdAbX6HTJrQjM6tfDpcHSqPs7n1E8hEcwYvFKvROcD19CKowsYF6CL6gqxAnN9XbgaVZ2MjhCt5u3agBDt5kBTsqOZgqItmY3Dqo6t+8avjnZUve/R4LQ5AD2p6n2bg/fdevA+0FC14rAI7aJmRzMktw1CDwdm4qEjWT4DEMTrcTVl9/gZtgR9XknZ2oB/BCBBzyspO9EaGJyC0UVbRdlP+zNYtjYOAc0qXj0nXnZ/InD7GuwfmRBVB6Pz5fgu1AfDYrSbFfuIcQC4bcvzkCuAJjLkPRZwSSHF+QWCT8FWjJfLZpeii1nAEIi9JgPczqkkZqeFYu8AOKF0oJ+3RWIns+VwJke774vE3gfwh61WlzmLQOyNGYA3FEs+xQxAe+U14CDArZxqDewsgL69Evr5dCWhw9GFLMD6CipJHga4Pa5ebzwFQLsV3hcAwOsRCrCFDIC+NWxx2ZUGuDUepbb7owNghKi7Pwvg7Y5UNi6+CcD6oOiq9R0GYCoXrfr/+98dAE3WFMvKxuau9wCY2+1EK9G7x0rX5peW2TLx2lulfHm/HbU5qbDHf7XutkVw87lzfj1tejx6f4ivErT7NmmNszCC2fvEsV4/RZ57xYne9+R+afkVF20LzHrNmxf1fOQrt4dU62rxfthwp62lsfHhRb/O75xeXS/OEvaSiL4zt9oOohB2dbKg78k789vKSXN273QturW8S2PGQ0vuXD/wsVOr9jXaH9i78PncV6M17Iwrdd019a49PSPuuZOjiXsnY3SMjtExOkbH6Bgdo2N0jP5/ov8BWpFerX+LGbQAAAAASUVORK5CYII=">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E6%88%91%E7%9A%84%E5%B7%A5%E4%BD%9C%E5%8F%B0%22%2C%22short_name%22%3A%22%E5%B7%A5%E4%BD%9C%E5%8F%B0%22%2C%22description%22%3A%22%E5%BE%85%E5%8A%9E%E3%80%81%E6%89%93%E5%8D%A1%E4%B8%8E%E9%9A%8F%E6%89%8B%E8%AE%B0%EF%BC%8C%E6%89%8B%E6%9C%BA%E5%92%8C%E7%94%B5%E8%84%91%E9%9A%8F%E6%97%B6%E5%90%8C%E6%AD%A5%22%2C%22lang%22%3A%22zh-CN%22%2C%22id%22%3A%22https%3A%2F%2Flxlx357159-blip.github.io%2Fworkbench%2F%22%2C%22start_url%22%3A%22https%3A%2F%2Flxlx357159-blip.github.io%2Fworkbench%2F%22%2C%22scope%22%3A%22https%3A%2F%2Flxlx357159-blip.github.io%2Fworkbench%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f2eee4%22%2C%22theme_color%22%3A%22%23f2eee4%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAMAAAADABAMAAACg8nE0AAAAMFBMVEX9%2B%2Fb49vHy7uTw7ujl4dm%2Bu7OKiIBmY13PUyhWU02tSSVXPTA4NS8vJh4kIhwkIRuuw5QMAAAFrElEQVR42u2bT2wUVRjAfzuzCxwk2QpcOJgRrJB42RRQDpLUhGpNOCxF%2Fnjj0hCjh6ZJAQNCxQgH1NQ%2FSSUxyMFEtNLUg6GEtunBqART92IKEppJTAhBu92Toe7ujIfZ3RY7b%2FZ9b3cTE%2BdddnZmdn77%2FXnfe9%2B33yY20dphEQNiQAyIATEgBsSAGBADYkAMiAExQHMkBfdubku3WU%2B4C%2F7CTAsAVseLPbU3dz6762p%2BLqGZZW7vzj7yvnhyspkA%2B2D%2FinO3z%2Be0PtqmcdOOSy%2BsPLl%2BT362SYAdw2tChd81P9sUwI5h1RUdQn1A%2B%2Bfqa7v%2BnG3YyMnxdO3Ynysw0mb1LjszMN0gwL6QqT5rZmEOOA7JvesHqozykVxjgD2DlYOf88HUOh7Ita9qmIfPN2SDLR8Hr9712UJwNBG8%2F3Vq7dYA9diPDQDs4UAV5claZJiovN77LrUTgGdu3jePpi87%2F37%2B0iidPR084RNzCVJfrHz%2BRO3ImwlkSD64ZSiBdSxwn0lF5CydCzzomGMIaM8C%2BNeVkbl4yAVI9ZgBrAEAbkZE%2FgcnANjvGAHaMwBrIyfS%2BGA9ESIA%2BwH8K5E%2B4g%2B7tVulgFQWYL7O0lg8tXSvEHAwCED1ouW4CzAgByT7dASA0imA1Z1iwE4Af7T%2BkjWeA3hHCrACATQW3dIHAKsdISDlaFmgZgUrKwR06VkAoHQa4BUZwB4E0NwhjgOsyYgASYCS5vawOAjQKQJ0CQSACwD7JADrMODndAElV%2B1H4QDbAcraW%2FTyEGBJAFtEGoLLAGcEgIxIQ1B0AVsfYPWJNAT%2BkNIIlvLknCQTGwHQB2wBcCWAIkC%2FNuBJoCwClMaAx7UBGcCXZavTKiuHAawskJcBRqoRWAsAkJMBSiorhwFWiW0MXgE4rAnoEM4CgPIlYJMmIC23cSCxJQDkpYApIKEJyMpNAH8AKT2A7QAFKcBTROwQQMKoLuQr%2FFQB8MUqKrkV69UHWBWBhWNMWwLbxEsDq2W0JcAMoCdBxhxga39dAxvktPdFaZNpEMz9BC2sm5ZFW0eX%2F2Fp2RMZ2XAk%2FhsqKpg%2FzW%2BlBJbodLrV3HSrJTD0IF%2FbyAYSdLRasLS2BDkzFaXDZ7PVlLWgCnC1AGWzrUs6XHiFBAY2yGoDfCDhSJ%2BfdLTdxTcPpJo2cE0mggV4egDVHi16pKrJrAagoEpJo0aPQrkqgNhPHQFgxsBPE4eBu5qAvw38NJkGLmkCPIMVwVLtpkIBY%2BroqxovVatGWnE5J7dyRrV5DAXMVVNBfRP0qSpMoYDfxEZIAVzUBngFqRH2KxPHcMCQssYXPuw%2BYFEfgAskBKmU7ShXwnDALWQ6OgRwSgDwXJGO7D7Am5YAhkQ6SjrAomgDdEOkoyMA74sA5ULEMrtiEgxGVKJVefKQQIRulE6qjvvXANZpiZB8G%2BA9YRJY1p8K3Q7g5YSAQEcbNERI9kdpSL00%2FgSQ0LBCdwbgLXGeXBrUs0LyDMDitDwRv6YnwqsOwHmDTL84BrC%2Bjp1Xfbh0rzSVGQFgW3QU%2BnTZrVLAnTEAuydSQVmA4qgRwAu%2B14YIJT37USCAa9YZMv%2FXToCN%2BeXFhYnlQejbNMBir2k556tgV9il8NXUheDCeeN6UfAzq4qQuhb8SH1%2FzLwgddVVE1I3AuN4JxuoeJVPVPbOXSsm3IEbFejlXCMdUvP3OgPCRmdxYZmRD%2Bx9t7Ixe9jbWDPl1WzFS9ftrnSRkdi96blai0DxjWa2weHn3W%2B2b1tmEO%2FodMPNlO1fRlw8O9p4WfPOa%2Bpr50abUTe9eUhRJvSPXmlOt2b%2Bh%2BTWsGn45lSz%2Bk3z3%2F%2B%2BsuH01uu%2FNLUl9%2BlHf46%2BfXGyuT2%2FsPmp3qp%2Fel9PabcsJAR%2FXbU6Km3R2i3LQgBx73sMiAExIAbEgBgQA2JADIgBMSAGtHT8AycEe8P68R8WAAAAAElFTkSuQmCC%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fpng%22%2C%22purpose%22%3A%22any%22%7D%2C%7B%22src%22%3A%22data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAgAAAAIABAMAAAAGVsnJAAAAMFBMVEX9%2B%2Fb39fDy7uTw7ujl4tnDwLiZlo9ubGXPUyhWU02uSSVYPjE3NS4sJR4kIhwkIRsbWUR%2FAAARBUlEQVR42u2dXZAU1RXHT%2FfM7FqVxJqVRU0eUs0uIA%2BmagU2QqqS7CIfa8zDgFoB9WErlgrBJEC0WAOILCJqlKAJhUbL8iFml1LXeYmCrDiVDyIRlnmIcQmwdCWlWflYJhUrJcxH5yEa%2B%2FbHstv39rmnd8992e2emZ7u35x7zv%2FcT6MJJncxgQEwAAbAABgAA2AADIABMAAGwAAYAANgAAyAATAABsAAGAADYAAMgAEwAAbAABgAA2AADIABMAAGwAAYAANgAAyAATAABsAAGAADYAAMgAEwAAbAABgAA2AADIABMAAGwAAYAANgAAyAATAABsAAGAADYAAMgAEwAAbAABgAA2AADIABMAAGwAAYAANgAAyAATAABsAAGAADYADUS1oX%2BOsawMg2NV%2Fx1VMDQ04Jzp%2Bz9dyIoWOHieZpU261POdqLx8dGZgMAMzZ02YuDXntzAsjJ%2B2JDSC18P7sqG9w9vQXJy6ASz4%2BAEDt8RPFiQkgtfAua0xvREWAB6B1vTXm99YeexXtZ2lA%2Bp4V27Lj%2BFm%2B%2Ba2h4QkFYO5TN47vA403nTo1cQCYHTuy4%2F7Moss%2FLE0QHzB9eS7S58obDkwIC1iye1bEe1t0%2BcHkW4DZ0S3x6cE7kp4Nyj0%2FzPq1lewqYK74qdwFGr99sJRgC0jdtlb2Ele91JJcC0g90KmgxeLGI8MJBTD92XlKbvG7x%2B1EAkg%2Fo8iBGQtjJBCfD0h1KXPg5vaW5AEwV%2BTUXSyzy0ocgI41Kq9W%2F3DSlOA3nr7EG87ZTgkAhja0G1kja7Quu8T7%2F%2FTDRAGY0TP6058a%2BcytdX36t%2FW6qXeOmjI%2B0pcgANN7x%2Fb0LgAAkF42c134x5z7C4kBkO4N91nnjg4Jx13C0eKvhyOo3V1MCADztlAHeNLX7t%2FlrTzhLccXbreTIYTmbwn79f9w1JfZ9HuORw4fPDs%2FxLC%2B9loiAKRDWnSdIwcCErt%2B35kPf29fG2wEjTEoQvU6wOwK%2Bfn3j7Xrz9mzZEdwfd1uJcAC5q8d%2B88faAEA8J%2FfnQo0gpT6SqAcQObV4Nr%2Ffsj7%2B4NPv%2FfCx%2B0Bp6eeHiQOINUV1AJ6ti%2B0Wac%2FLOgdCSQw%2F60SbR%2FQEZQCnYgi4qq7VgcZ2C9pW8CMgPszDo%2FWuN0f%2FtJf%2Fn6T%2F%2BQXz75P2AJS2wNOvht54EfPigB772ohDGCeP0w5hyUGvuxb6Q%2F85la6ANJPqfz9AQDeXOW3gS%2B3kQWw3H%2FqsGQCcyjAEz5MFUDGnwOdlR749caPfKcuy9EEYK736x8FjRgvPeg7NY6xJpgAZvh%2BmC%2BpGOji7N7pM7VlFAGY23xiTs1An%2BojeZ%2BzsQgC8IVAp19R8lq5x44vFCoDkPJ1g7%2BrLHkv%2BwYYzWohB6DDm76eVdiC99GPvfJ6KzUAaW8zWE3pyOeefFxqSBWADl8GZKsEUOmKSw0pApDyaqAzipuwT3v1UH0LKQDzPB6gqrwbx1sJVHkBNQBSnnZA5y3Vzw%2FVlZ606CqLEIBrLG%2FPp3IAcNHTO2p20wFgrou7AgAAvO6RxDMsMgAyokMy3orj%2BcF51POtOTIAbhUPv2DHAgAurhn1a%2FUB8LYDxNORDwA9oh%2BszxEBsMSjge24AJQ3i8f30QCQfkisqjHO%2FusV2V7WRgLAvPhD4P9NwNM6tJUCgBSeAQDs9ZiARQBAXRbNAAAqogkYOQIAbhYNoA9iLa%2FnFUdCU3EeeCbe54fac4pzQmkA14gGEPuUT09D2zrtAJYheoAALzBDN4B0Di8E%2FK%2FsE%2BRgpk0zAFEEVO34AZTFsPsTvQBM0QUiTHQE6FHaLiIJIGVhG4DXBMwWrQDEPOgIoJRnVWZEpkIRUEVa9uDCToVSQA7AzKwGAwAQxJDRqRFAsyDS0Na9OC3o4bn6AIgxYATr%2BT2NrvWWNgApoQYgLoO0T6gDLdoAXI8fAz%2BNhDuVaSEpAEINOAeI5Tll66HJAEhbqHmgkHWXVOUDMgBm6qoBABWhDnxfE4DZmlygTw026wEgyEDcGgBQsRWJQVPRWoxV3OeHqlAH2rQAaNVYAwB6wxtmsQCs0ZAHfV4uuuVwvQ4AQhA8D%2BjFPX%2FMbNMAQGgOHsIHsE9N43B0ANdpjAEAAGV3HJiCD8Ds1BgDAAAcdxyos%2FABZPXWAICX3RkhPoA694GtA0DZfdCJDmCBtjwgMB%2BYjg4gpysT%2Fry87dbl2ABSbvld1APgUPhIvfgBuBMBx9YDoOwWgxYygFbNQRAAwCkokEJRAVg6E6HPyh4FTsCUl0FGSReAqgIpZMrLoIqtC4A7EBq4ANwyyAFtxZaXQqa8DBrQB%2BBleSlkysugkj4AFbcSwATglkGOrQ%2BAOyVOtSACMAioAAAAeNH1fxYRQJ2WTuGA0iftBU3pLhFbJ4DTINs9YsrqQKeoE0C1JPsopmwQqIFWADtlw4ApOzhOqw8EOCU7YM6U%2FVBRL4A3ZTPiSAAyNGSQtwbm0ADMpiGDvJlYMxoAi4oPBHDyCqvzmEsniVTQJ0MyWADco%2BNGdAPokwwDpuRnbN0AypJhwJTMBEq6AciGAVOuX9jRbwGSYSAKgCydICBmxAY%2BAEc%2FABsfQI5QEBDmKWVwALhTIVs%2FgIuuh7FQABiUgoBYC9EBOAQsoFKSahY0pXJBAkFA6CJtQwHQBLRKMWT4dmwALFJRUPBDBgoAWjpIGCljYluATQHAWWQAZo5UFBSaZTMWAgBiMkB0RFlcAAaJKlBDBgBk%2BgQ%2Bu4s8oM4ZMohFQcEVY1iASQ5ASSYZMOXmSlED0IYAYBoxHSQAuAIBQJZYFBSkoDEpAVRwAQA5ADXcMJgFasXBtQCLnAWoiupjLG2ULSAdPwD3MGmbXhWwYgdATwnLNYtOBABQwAQABAHYFDdfT0qZEABKbAGIACg6QdDkBNkHTEofYLIFkC4W%2B4C4AaRo%2B4BJbwGoYbAGkzEXoGgyNmYVIC7%2FSpMSgIUJgGJtyAILITwLqNL2ATYrQQYQM4Aa7eeZnFWAowAmAEduhkrywyBHAfYBbAHkfIClKRskA6BtkkeBNGp7QK0kv4yl4iI1jc1EbYCLHUAFwQkWKI%2BYq03KMCjVYW3KiM3sBBBzEwFAerJbQDsugFPkHIjUojYmJL9JKBsYomIDUCEnBaUG75qQ%2FGxIavy6KTM%2BlMZYgVQOUMOgC4BjUZMByBZAIw4ayADcm8uSAJAK2XsoNidYIJYPt0qFaFOq5dkkFgQcFAA2sTiYxbaAIaBVWqRuzZRawpCCEDDaPv8%2FjwLAAVJeMC03l9fEXrIiVhlg4wCwSVlAXfCdxZkM5WXm6ysvy0L2n4sRQIlUHJRc2UsSAAEllMMHMKBip0dVxb141EkkAGVKYcAEKRkQCUCNkhCYKtlrFwWAe4dN7WFgQXCiHm%2BbYJ5QGLDkomA0ADadMGDI7vcS6QEIhYG0ZBCIBoBQGJANAtEA1IKzcR1lpuzQjUgA3GEgRaZjNFIQiOjE8lS8oLFGMghEvH%2BbihfMSK%2FxGw3AABUncCVIBoGIAFxL2uvVggtCNl%2BMG4BDZZhVm%2FQyCtFuv1qU29VAmQvIBd9T%2FOMD8jSkUBpkg0BUAAdC6iFyWeT6%2FwQqALcX%2FBdQ6BSK6AOjAnAPmdanBdOd8rt9RAXwIgUl4N717SIuAGGnTW1OYInr%2F3PI42yPUXAC7tFRLyADqIXsvKRLBUSexmCqWNNekxO4yq0CithDzQuu%2F6eA7l7BCFNFZAG4E0I9aji9RjoVlAHglkJGVncQjCqDJAC4N%2FyNssOTfPme2ycX8KebvKh5gTGjM8QesQC4R2QZGpxApkXJyLXoAP4GegPh9aBABskAqOT1BsJ2twoo6JhyVtAqBuvWqFABUgAOgc444E6E4EktAKoljXXAWOo6cIpaANR2um8I2Q3WuROhC7aeaacHNNYBtwqK2hwoDeACaHODQh4AOzUBEFJi3HxA2FmxXNQ181qIvnMwAdzlPjgDugAcChusErsBPKRGBkpvuOj2vk6LJhlcK2oDIDSOY0oBoR06aoO4ir7d%2FUIcaNEig%2BEV0AdAnKiIJgVWCmaY1whAEINRdv2NZgCCC7xg61xNTogDDlIX0XLhaBPoBFDO40dCMQZKNAUoGeDyGqB7geVZZSpIAYBjwtEUBBNIrxUOH9QMoCK4QQPBBDoEyBeKupfUHABcMZTuFg5Pgm4Ax0In8sakggUDcHZoB1AVfDLMiNkLpLeC0hqgYJjjfsD0Ah2i3n4C9APwrNsRbyDIdIO6RFARgNrPEU1guYj3I5vCwsrviIdTYzSBuqeEQ2cTUADgcYPODUhpoAoXqGas917xML52gXoRNWwEGgAqnmbpuJpHjfUeAyhQWVx9D44JzFsjHv8MqAAoexplWmPxg%2Bldo3%2BrztXl%2BwAhFK7yYD0OdAAMeuJxYwyV4PotHv3xICEAHjEURyXI7PZmYTalHSbe8cxYMm6IuwI4TwIlAFVvB63qSHCjRwLAJ0Vae4zshVgrQWab98wmoAWgstmrWm5WKYG8FQCGC9R2mdnrnbf472XqANzmrQDORqAGoOqLSo3K1MCSX%2FjibpHePkOHfGFpjiJHeOVuX9jdBPQAVH03ZahxhJm9vtE3vTbFnaaO%2BbS5cYMCAulnfRcp9wFFALXHfKdScxQEAP%2FK2Y%2FZNPcaK%2FuHq02RDgW3b%2FGdupAHoput9fpPNUp2ma942n9uA1AFUHnIf266FIEVu%2FznPinQ3W7vjYDKOT16LTDuDXj%2B2r1AF0A1yDoboxIwVncH1bMi5Q0Xj20OIhAtLUgFPv%2FwDiC94%2BTeoAg1JQqB1Kqg569tBNoAqg9AIIFxK6L0D4KeHx4tUt9z9PjmQAKLxpkZLX5zS9Dp4T4gv%2BlqYCUAY%2B54ZHF6VW9gIqW8AsQBILgSADQvbBrzz%2F%2BrbcEvKK8AAKkG5Zcc%2BaA9OKo1O%2F%2F0n%2B3339LK3bOCrzy8CZIAAIZarw5%2B4Svtn9SXLgEgfeva1WG2tW5Y%2Fc0aTRBDJ9be0PkzzpER0Ud0iZ%2B8855QV%2BHcX4h5MSp1OcGqnlDgc52Bc2HZ7NRb7hrFU24vQFIAwPHVu8Jtbo5x1j7v2wogvfSK1lE1c09fLLcaSxUAgO90j%2F66M2I7JQAY2tBuZI2s0XjnJWadDd4BiQJgrlir9HofrbbjudE4ogAAgPPXqbMUXq68bhCSZQEAqT2WsmvV7i4CxS1rR1eEXSVl5tRVjG8tmobYLj1ycK6a6bS1rgOQRAAwMjD9ahWmtP5tSCYAGPmtAk9YXvkOJBUAOH%2F8eL5s%2FFtXhOQCAOe9f7RLXWDwvkFIMgBwTkoRGNxoA%2BGd28fkwl9fHf3DPXfYsS%2FJ1hD3N8AHB9LRXGH5gd9A%2FMvRNAHCPhiLtkX4VO8rNsK9IVgAgHNy4NrsuNXPSyWACWIBAJBa0j0%2B7%2FdEEenGGnC%2Bxzl%2BdBxGUHt02zAgLUmFZAEAkFpwz9jyw9rjJ4pod4UIAMCcs3jpJd905vkjNuI9oQIAMGcvHr2z%2FPjzJ23UO0IGAADNTWHtf86f3x4awL4dfAAAYM5uvmWaN3PcP4D822sEAADQ1GBkG8zm2ZefG7DPO6Xzujb01gaASjGBATAABsAAGAADYAAMgAEwAAbAABgAA2AADIABMAAGwAAYAANgAAyAATAABsAAGAADYAAMgAEwAAbAABgAA2AADIABMAAGwAAYAANgAAyAATAABsAAGAADYAAMgAEwAAbAABgAA2AADIABMAAGwAAYAANgAAyAATAABsAAGAADYAAMgAEwAAbAABgAA2AADIABMAAGwAAYAANgANTLfwFnpe3NqVABYAAAAABJRU5ErkJggg%3D%3D%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fpng%22%2C%22purpose%22%3A%22any%22%7D%5D%7D">
+<!-- pwa-links:end -->
+<style>
+  :root {
+    --bg: #f2eee4;
+    --paper: #fdfbf6;
+    --ink: #24221c;
+    --ink-2: #5f5a4e;
+    --ink-3: #8d8778;
+    --line: rgba(36, 34, 28, 0.10);
+    --line-soft: rgba(36, 34, 28, 0.06);
+    --line-strong: rgba(36, 34, 28, 0.17);
+    --accent: #cf5328;
+    --accent-deep: #a8401d;
+    --accent-soft: #f6e1d5;
+    --amber: #a4701c;
+    --amber-soft: #f4e7cc;
+    --sage: #55705a;
+    --sage-soft: #e3ecdf;
+    --teal: #3c6f78;
+    --teal-soft: #dcecef;
+    --plum: #7b4a6b;
+    --plum-soft: #f0e0ea;
+    --radius: 22px;
+    --serif: Georgia, "Times New Roman", "Noto Serif SC", "Source Han Serif SC", "STZhongsong", "Songti SC", "SimSun", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, "Courier New", monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--sans);
+    color: var(--ink);
+    line-height: 1.5;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(900px 480px at 88% -8%, rgba(207, 83, 40, 0.10), transparent 62%),
+      radial-gradient(700px 420px at -6% 104%, rgba(85, 112, 90, 0.09), transparent 60%),
+      radial-gradient(rgba(36, 34, 28, 0.05) 1px, transparent 1.2px);
+    background-size: auto, auto, 24px 24px;
+    background-repeat: no-repeat, no-repeat, repeat;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  img { max-width: 100%; height: auto; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button, label, select { touch-action: manipulation; }
+  ::selection { background: rgba(207, 83, 40, 0.22); }
+
+  .app {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 20px clamp(16px, 3.2vw, 36px) 44px;
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 4px 2px 22px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-mark {
+    width: 16px; height: 16px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink);
+    background: linear-gradient(90deg, var(--accent) 0 50%, transparent 50% 100%);
+  }
+  .brand-name { font-size: 14px; font-weight: 600; letter-spacing: 0.08em; white-space: nowrap; }
+  .brand-sub {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--ink-3);
+    padding-left: 12px;
+    border-left: 1px solid var(--line-strong);
+    white-space: nowrap;
+  }
+  .clock-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 13px;
+    flex: 0 0 auto;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(253, 251, 246, 0.72);
+  }
+  .clock-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  .clock-text {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.82); }
+  }
+
+  /* ---------- hero ---------- */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) auto;
+    align-items: end;
+    gap: 26px 40px;
+    padding: 6px 2px 30px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 24px;
+  }
+  .hero-date {
+    margin: 0 0 16px;
+    font-size: 12.5px;
+    letter-spacing: 0.2em;
+    color: var(--ink-2);
+  }
+  .hero-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(32px, 4.9vw, 56px);
+    line-height: 1.22;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+  }
+  .hero-title em { font-style: normal; color: var(--accent); }
+  .hero-sub {
+    margin: 16px 0 0;
+    font-size: 14px;
+    line-height: 1.8;
+    letter-spacing: 0.02em;
+    color: var(--ink-2);
+    max-width: 30em;
+  }
+  .hero-stats {
+    display: flex;
+    align-items: stretch;
+    flex-wrap: wrap;
+    row-gap: 16px;
+    padding-bottom: 4px;
+  }
+  .stat { padding: 2px 22px; border-left: 1px solid var(--line); min-width: 0; }
+  .stat:first-child { padding-left: 0; border-left: 0; }
+  .stat:last-child { padding-right: 0; }
+  .stat-num {
+    display: block;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(24px, 2.6vw, 36px);
+    line-height: 1.05;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+  .stat-label {
+    display: block;
+    margin-top: 9px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+
+  /* ---------- sync status line ---------- */
+  .sync-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 14px 0 0;
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(253, 251, 246, 0.62);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: border-color 0.18s, color 0.18s, background 0.18s;
+  }
+  .sync-line:hover { border-color: var(--line-strong); }
+  .sync-dot { width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%; background: var(--ink-3); }
+  .sync-line.is-syncing .sync-dot { background: var(--amber); animation: pulse 1.2s ease-in-out infinite; }
+  .sync-line.is-ok .sync-dot { background: var(--sage); }
+  .sync-line.is-error { color: var(--accent-deep); border-color: rgba(207, 83, 40, 0.42); background: var(--accent-soft); }
+  .sync-line.is-error .sync-dot { background: var(--accent); }
+
+  /* ---------- mobile module tabs (hidden on wide screens) ---------- */
+  .tabs { display: none; }
+  .tab {
+    border: 0;
+    background: transparent;
+    font: inherit;
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+  .tab-num { font-family: var(--mono); font-size: 11px; opacity: 0.62; }
+  .tab.is-active .tab-num { opacity: 0.78; }
+
+  /* ---------- add-to-home-screen tip (mobile only) ---------- */
+  .install-tip {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    padding: 11px 12px 11px 15px;
+    border: 1px dashed var(--line-strong);
+    border-radius: 14px;
+    background: rgba(253, 251, 246, 0.55);
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+  .install-tip-close {
+    flex: 0 0 auto;
+    width: 34px; height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--ink-3);
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .install-tip-close:hover { color: var(--accent-deep); background: var(--accent-soft); }
+
+  /* ---------- grid & cards ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .side { display: grid; gap: 20px; min-width: 0; }
+
+  .card {
+    min-width: 0;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 22px 16px;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.85) inset, 0 26px 48px -36px rgba(36, 34, 28, 0.38);
+  }
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .card-kicker {
+    margin: 0 0 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--ink-3);
+  }
+  .card-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+  }
+  .card-meta {
+    padding-top: 4px;
+    font-size: 12px;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+
+  /* ---------- form controls ---------- */
+  .field {
+    height: 42px;
+    width: 100%;
+    min-width: 0;
+    padding: 0 13px;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    background: #fffdf9;
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.18s, box-shadow 0.18s;
+  }
+  .field::placeholder { color: var(--ink-3); }
+  .field:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(207, 83, 40, 0.14); }
+  select.field {
+    -webkit-appearance: none;
+    appearance: none;
+    padding-right: 30px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236f6a5e' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 11px center;
+    background-size: 10px 6px;
+    cursor: pointer;
+  }
+  .field-sm { height: 38px; font-size: 13px; padding: 0 28px 0 11px; border-radius: 10px; }
+
+  .btn {
+    height: 42px;
+    padding: 0 18px;
+    flex: 0 0 auto;
+    border: 0;
+    border-radius: 12px;
+    background: var(--ink);
+    color: #fbf7ee;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s, opacity 0.15s;
+  }
+  .btn:hover { background: #35312a; }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.55; cursor: default; transform: none; }
+  .btn-sm { height: 38px; padding: 0 15px; font-size: 13px; border-radius: 10px; }
+
+  .btn:focus-visible,
+  .del:focus-visible,
+  .habit-check:focus-visible,
+  .state-retry:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* ---------- task form ---------- */
+  .task-form { display: flex; gap: 8px; margin-bottom: 14px; }
+  .task-input { flex: 1 1 auto; }
+  .task-priority { flex: 0 0 auto; width: 88px; }
+
+  .list { list-style: none; margin: 0; padding: 0; }
+  .task-list { max-height: 392px; overflow-y: auto; margin-right: -6px; padding-right: 6px; }
+  .list::-webkit-scrollbar { width: 6px; }
+  .list::-webkit-scrollbar-thumb { background: rgba(36, 34, 28, 0.16); border-radius: 999px; }
+  .list::-webkit-scrollbar-track { background: transparent; }
+
+  .task {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 8px 11px 6px;
+    border-bottom: 1px solid var(--line-soft);
+    border-radius: 10px;
+    transition: background 0.15s;
+  }
+  .task:last-child { border-bottom-color: transparent; }
+  .task:hover { background: #f7f3ea; }
+
+  .task-check {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px; height: 20px;
+    flex: 0 0 auto;
+    cursor: pointer;
+  }
+  .task-check input {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .task-box {
+    position: relative;
+    display: block;
+    width: 20px; height: 20px;
+    border-radius: 7px;
+    border: 1.6px solid rgba(36, 34, 28, 0.34);
+    background: #fffdf9;
+    transition: background 0.18s, border-color 0.18s;
+  }
+  .task-check input:focus-visible + .task-box { box-shadow: 0 0 0 3px rgba(207, 83, 40, 0.25); }
+  .task-check input:checked + .task-box { background: var(--accent); border-color: var(--accent); }
+  .task-check input:checked + .task-box::after {
+    content: "";
+    position: absolute;
+    left: 5.5px; top: 1.6px;
+    width: 5px; height: 9px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(42deg);
+  }
+  .task-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 14.5px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+    transition: color 0.18s;
+  }
+  .task.is-done .task-title {
+    color: var(--ink-3);
+    text-decoration: line-through;
+    text-decoration-color: rgba(36, 34, 28, 0.3);
+  }
+
+  .prio {
+    flex: 0 0 auto;
+    padding: 4px 7px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.05em;
+  }
+  .prio-high { color: var(--accent-deep); background: var(--accent-soft); }
+  .prio-mid { color: var(--amber); background: var(--amber-soft); }
+  .prio-low { color: var(--sage); background: var(--sage-soft); }
+  .prio-plain { color: var(--ink-2); background: #efeae0; }
+
+  .del {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 26px; height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ink-3);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.15s, background 0.15s, color 0.15s, width 0.15s;
+  }
+  .del:hover { opacity: 1; color: var(--accent-deep); background: var(--accent-soft); }
+  .del.armed {
+    width: auto;
+    padding: 0 8px;
+    opacity: 1;
+    color: #fff;
+    background: var(--accent);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+  .del:disabled { opacity: 0.35; cursor: default; }
+
+  /* ---------- habits ---------- */
+  .habit-form { display: flex; gap: 8px; margin-bottom: 8px; }
+  .habit-input { flex: 1 1 auto; }
+
+  .habit {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 4px 11px 4px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .habit:last-child { border-bottom-color: transparent; }
+  .habit-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px; height: 30px;
+    flex: 0 0 auto;
+    padding: 0;
+    border-radius: 50%;
+    border: 1.6px dashed rgba(36, 34, 28, 0.36);
+    background: transparent;
+    cursor: pointer;
+    transition: border-color 0.18s, background 0.18s, transform 0.18s;
+  }
+  .habit-check:hover { border-color: var(--accent); transform: scale(1.06); }
+  .habit-check:disabled { cursor: default; opacity: 0.6; }
+  .habit-check.done { border: 1.6px solid var(--accent); background: var(--accent); }
+  .habit-check-mark {
+    width: 7px; height: 12px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(42deg) translate(-1px, -2px);
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .habit-check.done .habit-check-mark { opacity: 1; }
+  .habit-info { display: flex; flex-direction: column; gap: 3px; flex: 1 1 auto; min-width: 0; }
+  .habit-name { font-size: 14.5px; line-height: 1.4; overflow-wrap: anywhere; }
+  .habit-meta { font-size: 12px; letter-spacing: 0.02em; color: var(--ink-3); }
+  .habit.is-today .habit-meta { color: var(--accent-deep); }
+
+  /* ---------- notes ---------- */
+  .note-form { margin-bottom: 14px; }
+  .note-input {
+    height: auto;
+    min-height: 76px;
+    padding: 11px 13px;
+    line-height: 1.65;
+    resize: vertical;
+    display: block;
+  }
+  .note-actions { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .note-tag { flex: 0 0 auto; width: 104px; }
+  .note-actions .btn { margin-left: auto; }
+
+  .note-list { max-height: 330px; overflow-y: auto; padding-right: 4px; }
+  .note {
+    margin: 0 0 12px;
+    padding: 2px 2px 2px 14px;
+    border-left: 2px solid var(--line-strong);
+  }
+  .note:last-child { margin-bottom: 2px; }
+  .note-content {
+    margin: 0 0 8px;
+    font-size: 14px;
+    line-height: 1.72;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .note-foot { display: flex; align-items: center; gap: 8px; }
+  .tag {
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: 0.06em;
+  }
+  .tag-idea { color: var(--amber); background: var(--amber-soft); }
+  .tag-memo { color: var(--teal); background: var(--teal-soft); }
+  .tag-quote { color: var(--plum); background: var(--plum-soft); }
+  .tag-other { color: var(--ink-2); background: #ece7db; }
+  .note-time { font-size: 12px; color: var(--ink-3); }
+  .note-foot .del { margin-left: auto; }
+
+  /* ---------- states ---------- */
+  .state { padding: 26px 8px 20px; text-align: center; }
+  .state-title { margin: 0; font-family: var(--serif); font-size: 17px; font-weight: 600; color: var(--ink); }
+  .state-sub { margin: 8px auto 0; max-width: 26em; font-size: 13px; line-height: 1.75; color: var(--ink-3); }
+  .state-retry {
+    margin-top: 14px;
+    height: 34px;
+    padding: 0 15px;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    background: #fffdf9;
+    font-size: 13px;
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .state-retry:hover { border-color: var(--accent); color: var(--accent-deep); }
+
+  /* ---------- footer & toast ---------- */
+  .foot {
+    margin-top: 26px;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--ink-3);
+  }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    z-index: 50;
+    max-width: calc(100% - 32px);
+    padding: 11px 18px;
+    border-radius: 999px;
+    background: rgba(36, 34, 28, 0.94);
+    color: #fbf7ee;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 14px);
+    transition: opacity 0.22s, transform 0.22s;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast.error { background: #a8401d; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+    .hero { grid-template-columns: 1fr; align-items: start; }
+    .hero-stats { padding-bottom: 0; }
+    .task-list { max-height: 340px; }
+  }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+    .brand-sub { display: none; }
+    .hero { padding-bottom: 24px; margin-bottom: 18px; }
+    .stat { padding: 2px 14px; }
+    .stat-label { letter-spacing: 0.04em; }
+    .card { padding: 18px 16px 12px; border-radius: 18px; }
+    .task-form { flex-wrap: wrap; }
+    .task-form .task-input { flex: 1 1 100%; }
+    .task-priority { flex: 1 1 auto; width: auto; }
+    .task-form .btn { flex: 0 0 auto; }
+    .note-list { max-height: 300px; }
+  }
+  @media (max-width: 760px) {
+    .app { padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px)); }
+    .topbar { padding: 2px 2px 14px; }
+    .hero { grid-template-columns: 1fr; align-items: start; gap: 12px 0; padding: 2px 2px 16px; margin-bottom: 12px; }
+    .hero-date { margin-bottom: 8px; font-size: 12px; letter-spacing: 0.14em; }
+    .hero-title { font-size: clamp(24px, 7.4vw, 32px); line-height: 1.3; }
+    .hero-title br { display: none; }
+    .hero-sub { display: none; }
+    .hero-stats { padding-bottom: 0; row-gap: 10px; }
+    .stat { padding: 2px 14px; }
+    .stat-num { font-size: 22px; }
+    .stat-label { margin-top: 5px; font-size: 11px; letter-spacing: 0.04em; }
+    .sync-line { margin-top: 4px; }
+
+    .tabs {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      gap: 4px;
+      margin: 0 0 12px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(247, 244, 236, 0.94);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+    .tab {
+      flex: 1 1 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 44px;
+      padding: 0 6px;
+      border-radius: 10px;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      transition: background 0.18s, color 0.18s;
+    }
+    .tab.is-active { background: var(--ink); color: #fbf7ee; }
+    .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+    .grid[data-mobile-tab="tasks"] .side { display: none; }
+    .grid[data-mobile-tab="habits"] .card-tasks,
+    .grid[data-mobile-tab="habits"] .card-notes { display: none; }
+    .grid[data-mobile-tab="notes"] .card-tasks,
+    .grid[data-mobile-tab="notes"] .card-habits { display: none; }
+
+    .card { padding: 18px 16px 12px; border-radius: 18px; }
+    .card-head { margin-bottom: 12px; }
+    .card-kicker { margin-bottom: 6px; }
+    .card-title { font-size: 21px; }
+    .task-list, .note-list { max-height: none; overflow: visible; margin-right: 0; padding-right: 0; }
+    .field { font-size: 16px; }
+    .field-sm { font-size: 14px; }
+    .install-tip { display: flex; }
+  }
+
+  @media (pointer: coarse) {
+    .field { height: 46px; font-size: 16px; }
+    .field-sm { height: 42px; font-size: 14px; }
+    .btn { height: 46px; }
+    .btn-sm { height: 42px; }
+    .task { gap: 9px; padding: 8px 4px 8px 2px; }
+    .task-check { width: 42px; height: 42px; margin: -8px -8px -8px -7px; }
+    .task-box { width: 22px; height: 22px; border-radius: 8px; }
+    .task-check input:checked + .task-box::after { left: 6px; top: 2.4px; width: 5.5px; height: 10px; }
+    .habit { gap: 11px; padding: 10px 2px; }
+    .habit-check { width: 38px; height: 38px; }
+    .habit-check:hover { transform: none; }
+    .del { width: 38px; height: 38px; font-size: 18px; opacity: 0.78; }
+    .del:hover { opacity: 0.78; }
+    .del.armed { width: auto; padding: 0 11px; font-size: 12px; opacity: 1; }
+    .install-tip-close { width: 38px; height: 38px; }
+    .sync-line { padding: 8px 13px; }
+    .note-tag { width: 112px; }
+    .note-actions .btn { padding: 0 18px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  /* ---------- top bar actions ---------- */
+  .top-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+  .top-btn {
+    height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(253, 251, 246, 0.72);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: border-color 0.18s, color 0.18s, background 0.18s;
+  }
+  .top-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+  .top-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  /* ---------- lock gate ---------- */
+  .app[aria-hidden="true"] { visibility: hidden; }
+  .gate {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+    background: rgba(242, 238, 228, 0.86);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+  .gate[hidden] { display: none; }
+  .gate-card {
+    width: 100%;
+    max-width: 420px;
+    margin: auto;
+    padding: 30px 26px 22px;
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    background: var(--paper);
+    box-shadow: 0 30px 70px -30px rgba(36, 34, 28, 0.35);
+  }
+  .gate-mark { display: inline-block; width: 22px; height: 22px; margin-bottom: 14px; }
+  .gate-kicker {
+    margin: 0 0 8px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--ink-3);
+  }
+  .gate-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .gate-sub { margin: 10px 0 18px; font-size: 13.5px; line-height: 1.8; color: var(--ink-2); }
+  .gate-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 2px 6px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--ink-2);
+  }
+  .gate-spinner {
+    width: 14px; height: 14px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    border: 2px solid var(--line-strong);
+    border-top-color: var(--accent);
+    animation: gate-spin 0.8s linear infinite;
+  }
+  @keyframes gate-spin { to { transform: rotate(360deg); } }
+  .gate-body { display: flex; flex-direction: column; }
+  .gate-label { margin: 12px 0 6px; font-size: 12.5px; letter-spacing: 0.04em; color: var(--ink-2); }
+  .gate-label:first-child { margin-top: 0; }
+  .gate-field { width: 100%; height: 46px; }
+  .gate-remember {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+  .gate-remember input {
+    width: 16px; height: 16px;
+    margin: 3px 0 0;
+    flex: 0 0 auto;
+    accent-color: var(--accent);
+  }
+  .gate-warn {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--amber-soft);
+    color: #6f4c12;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+  .gate-error {
+    margin: 12px 0 0;
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    color: var(--accent-deep);
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+  .gate-btn { width: 100%; height: 46px; margin-top: 16px; border-radius: 13px; font-size: 14.5px; }
+  .gate-link {
+    margin-top: 12px;
+    padding: 8px 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 12.5px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .gate-link:hover { color: var(--accent-deep); }
+  .gate-hint { margin: 14px 0 0; font-size: 12px; line-height: 1.75; color: var(--ink-3); }
+  .gate-file {
+    margin: 0 0 10px;
+    padding: 10px 12px;
+    border: 1px dashed var(--line-strong);
+    border-radius: 12px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    word-break: break-all;
+  }
+
+  /* ---------- settings sheet ---------- */
+  .sheet-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+    background: rgba(36, 34, 28, 0.38);
+  }
+  .sheet-mask[hidden] { display: none; }
+  .sheet {
+    width: 100%;
+    max-width: 400px;
+    margin: auto;
+    padding: 22px 22px 18px;
+    border-radius: 22px;
+    background: var(--paper);
+    box-shadow: 0 30px 70px -24px rgba(36, 34, 28, 0.5);
+  }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .sheet-title { margin: 0; font-family: var(--serif); font-size: 21px; font-weight: 600; }
+  .sheet-close {
+    width: 34px; height: 34px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--ink-3);
+    cursor: pointer;
+  }
+  .sheet-close:hover { background: var(--accent-soft); color: var(--accent-deep); }
+  .sheet-state {
+    margin: 4px 0 14px;
+    padding: 11px 13px;
+    border-radius: 13px;
+    background: #f5f1e7;
+    font-size: 12.5px;
+    line-height: 1.75;
+    color: var(--ink-2);
+  }
+  .sheet-actions { display: grid; gap: 8px; }
+  .sheet-btn { width: 100%; height: 44px; border-radius: 12px; font-size: 14px; }
+  .sheet-note { margin: 14px 0 0; font-size: 12px; line-height: 1.75; color: var(--ink-3); }
+
+  /* ---------- github gist gate extras ---------- */
+  .gate-btn-ghost {
+    margin-top: 10px;
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+  }
+  .gate-btn-ghost:hover { background: #f5f1e7; }
+  .gate-help {
+    margin: 8px 0 0;
+    font-size: 12px;
+    line-height: 1.75;
+    color: var(--ink-3);
+  }
+  .gate-help a { color: var(--accent-deep); text-underline-offset: 3px; }
+  .gate-code {
+    height: auto;
+    min-height: 64px;
+    padding: 10px 13px;
+    line-height: 1.5;
+    font-size: 12.5px;
+    resize: vertical;
+    word-break: break-all;
+  }
+
+  /* ---------- pair code & token sheet ---------- */
+  .sheet-token { margin-top: 12px; padding-top: 8px; border-top: 1px dashed var(--line-strong); }
+  .sheet-token .gate-link { margin-top: 0; }
+  .sheet-token .field { margin-top: 6px; }
+  .sheet-token .sheet-btn { margin-top: 8px; }
+  .pair-tip { margin: 4px 0 12px; font-size: 13px; line-height: 1.8; color: var(--ink-2); }
+  .pair-code {
+    height: auto;
+    min-height: 92px;
+    padding: 10px 12px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.55;
+    resize: none;
+    word-break: break-all;
+    background: #f5f1e7;
+    color: var(--ink-2);
+  }
+  .pair-copy { width: 100%; height: 44px; margin-top: 10px; border-radius: 12px; }
+
+  @media (max-width: 640px) {
+    .top-actions { gap: 6px; }
+    .top-btn { padding: 0 10px; font-size: 11.5px; }
+    .gate-card { padding: 26px 20px 18px; border-radius: 22px; }
+    .gate-title { font-size: 25px; }
+  }
+</style>
+</head>
+<body>
+<div class="app" id="appRoot" aria-hidden="true">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">我的工作台</span>
+      <span class="brand-sub">PRIVATE DESK</span>
+    </div>
+    <div class="top-actions">
+      <button type="button" id="lockBtn" class="top-btn" aria-label="锁定工作台" title="锁定工作台" hidden>锁定</button>
+      <button type="button" id="menuBtn" class="top-btn" aria-label="设置与备份" title="设置与备份" hidden>设置</button>
+      <div class="clock-pill" aria-label="当前时间">
+        <span class="clock-dot" aria-hidden="true"></span>
+        <span id="clock" class="clock-text">--:--:--</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-main">
+      <p class="hero-date" id="todayLabel">今天</p>
+      <h1 class="hero-title"><span id="greeting">你好</span>，<br>把今天过得<em>清爽一点</em>。</h1>
+      <p class="hero-sub">把要紧的事放在前面，剩下的，交给自己的节奏。</p>
+      <button type="button" id="syncLine" class="sync-line" title="点击立即同步">
+        <span class="sync-dot" aria-hidden="true"></span>
+        <span id="syncText">已锁定 · 输入口令后显示内容</span>
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num" id="statTasksNum">–</span>
+        <span class="stat-label">已完成待办</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="statHabitsNum">–</span>
+        <span class="stat-label">今日习惯打卡</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="statNotesNum">–</span>
+        <span class="stat-label">随手记</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="切换模块">
+    <button type="button" class="tab is-active" data-tab="tasks" role="tab" aria-selected="true">待办<span class="tab-num" id="tabNumTasks"></span></button>
+    <button type="button" class="tab" data-tab="habits" role="tab" aria-selected="false">打卡<span class="tab-num" id="tabNumHabits"></span></button>
+    <button type="button" class="tab" data-tab="notes" role="tab" aria-selected="false">随手记<span class="tab-num" id="tabNumNotes"></span></button>
+  </nav>
+
+  <main class="grid" id="grid" data-mobile-tab="tasks">
+    <section class="card card-tasks" aria-labelledby="tasksTitle">
+      <header class="card-head">
+        <div>
+          <p class="card-kicker">01 / TASKS</p>
+          <h2 class="card-title" id="tasksTitle">待办清单</h2>
+        </div>
+        <span class="card-meta" id="taskCount"></span>
+      </header>
+      <form id="taskForm" class="task-form" autocomplete="off">
+        <input id="taskInput" class="field task-input" name="task" type="text" placeholder="写下一件要做的事…" maxlength="120" aria-label="待办内容">
+        <select id="taskPriority" class="field task-priority" name="priority" aria-label="优先级">
+          <option value="高">高</option>
+          <option value="中" selected>中</option>
+          <option value="低">低</option>
+        </select>
+        <button id="taskAddBtn" class="btn" type="submit">添加</button>
+      </form>
+      <ul id="taskList" class="list task-list" aria-live="polite"></ul>
+    </section>
+
+    <div class="side">
+      <section class="card card-habits" aria-labelledby="habitsTitle">
+        <header class="card-head">
+          <div>
+            <p class="card-kicker">02 / RITUALS</p>
+            <h2 class="card-title" id="habitsTitle">每日打卡</h2>
+          </div>
+          <span class="card-meta" id="habitCount"></span>
+        </header>
+        <form id="habitForm" class="habit-form" autocomplete="off">
+          <input id="habitInput" class="field habit-input" name="habit" type="text" placeholder="想养成的小习惯，比如：每天喝够 8 杯水" maxlength="40" aria-label="习惯名称">
+          <button id="habitAddBtn" class="btn" type="submit">添加</button>
+        </form>
+        <ul id="habitList" class="list habit-list" aria-live="polite"></ul>
+      </section>
+
+      <section class="card card-notes" aria-labelledby="notesTitle">
+        <header class="card-head">
+          <div>
+            <p class="card-kicker">03 / NOTES</p>
+            <h2 class="card-title" id="notesTitle">随手记</h2>
+          </div>
+          <span class="card-meta" id="noteCount"></span>
+        </header>
+        <form id="noteForm" class="note-form" autocomplete="off">
+          <textarea id="noteInput" class="field note-input" rows="2" placeholder="记下此刻的想法、备忘或一句摘录…" maxlength="500" aria-label="笔记内容"></textarea>
+          <div class="note-actions">
+            <select id="noteTag" class="field field-sm note-tag" name="tag" aria-label="标签">
+              <option value="灵感">灵感</option>
+              <option value="备忘" selected>备忘</option>
+              <option value="摘录">摘录</option>
+              <option value="其他">其他</option>
+            </select>
+            <button id="noteSaveBtn" class="btn btn-sm" type="submit">记下来</button>
+          </div>
+        </form>
+        <ul id="noteList" class="list note-list" aria-live="polite"></ul>
+      </section>
+    </div>
+  </main>
+
+  <div class="install-tip" id="installTip">
+    <span>把它装进手机桌面：浏览器菜单里选「添加到主屏幕」，之后点开就像 App 一样，随时能记、能看。</span>
+    <button type="button" class="install-tip-close" id="installTipClose" aria-label="关闭提示">×</button>
+  </div>
+
+  <footer class="foot">端到端加密 · 口令和明文只在你的设备里，网上只存属于你自己的乱码</footer>
+</div>
+
+<div class="gate" id="gate">
+  <div class="gate-card" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <span class="brand-mark gate-mark" aria-hidden="true"></span>
+    <p class="gate-kicker">PRIVATE · ENCRYPTED</p>
+    <h1 class="gate-title" id="gateTitle">我的工作台</h1>
+    <p class="gate-sub">页面本身是空的：内容先在你的设备上用口令锁成一堆乱码，只存进你自己 GitHub 账号下的私密 Gist。别人打开这个网址，只能看到这一页。</p>
+
+    <div id="gateCheck" class="gate-check">
+      <span class="gate-spinner" aria-hidden="true"></span>
+      <span id="gateCheckText">正在打开你的加密工作台…</span>
+    </div>
+
+    <div id="gateWelcome" class="gate-body" hidden>
+      <button id="gateNewBtn" class="btn gate-btn" type="button">新建工作台（第一次使用）</button>
+      <button id="gateConnectBtn" class="btn gate-btn gate-btn-ghost" type="button">用同步码连接（在另一台设备上建过）</button>
+      <button id="gateRestoreLink" class="gate-link" type="button">已有加密备份？用备份恢复</button>
+    </div>
+
+    <div id="gateCreate" class="gate-body" hidden>
+      <label class="gate-label" for="gatePass1">设一个口令（至少 8 位）</label>
+      <input id="gatePass1" class="field gate-field" type="password" autocomplete="new-password" placeholder="只有你自己知道，可以是一句好记的话" maxlength="72">
+      <label class="gate-label" for="gatePass2">再输一次</label>
+      <input id="gatePass2" class="field gate-field" type="password" autocomplete="new-password" placeholder="确认没有输错" maxlength="72">
+      <label class="gate-remember"><input id="gateRemember1" type="checkbox" checked><span>在这台设备上记住口令，下次打开不用再输</span></label>
+      <p class="gate-warn">口令不会被上传，也无法找回。忘了它，里面的内容就永远打不开——请抄在纸上，或存进你信任的密码管理器。</p>
+
+      <label class="gate-label" for="gateToken1">GitHub 令牌（只用来存取你自己的私密 Gist）</label>
+      <input id="gateToken1" class="field gate-field" type="password" autocomplete="off" placeholder="粘贴 ghp_ 开头的那一串" maxlength="255">
+      <p class="gate-help">还没有？<a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=my-workbench" target="_blank" rel="noopener noreferrer">点这里去生成</a>：只勾 gist；Expiration（有效期）选 No expiration；点最下面的 Generate token，把生成的那串复制回来贴在这里。</p>
+      <p class="gate-error" id="gateError1" role="alert" hidden></p>
+      <button id="gateCreateBtn" class="btn gate-btn" type="button">创建我的加密工作台</button>
+      <button id="gateCreateBack" class="gate-link" type="button">返回</button>
+    </div>
+
+    <div id="gateConnect" class="gate-body" hidden>
+      <label class="gate-label" for="gateSyncCode">同步码（在已建好那台设备的「设置 → 显示同步码」里复制）</label>
+      <textarea id="gateSyncCode" class="field gate-field gate-code" rows="2" placeholder="WB1. 开头的一长串字符" spellcheck="false" autocomplete="off"></textarea>
+      <label class="gate-label" for="gateConnectPass">口令（和在另一台设备上设的一样）</label>
+      <input id="gateConnectPass" class="field gate-field" type="password" autocomplete="current-password" placeholder="你设置的那个口令" maxlength="72">
+      <label class="gate-remember"><input id="gateRemember2" type="checkbox" checked><span>在这台设备上记住口令</span></label>
+      <p class="gate-error" id="gateError2" role="alert" hidden></p>
+      <button id="gateConnectSubmit" class="btn gate-btn" type="button">连接并进入</button>
+      <button id="gateConnectBack" class="gate-link" type="button">返回</button>
+    </div>
+
+    <div id="gateUnlock" class="gate-body" hidden>
+      <label class="gate-label" for="gatePass">输入口令</label>
+      <input id="gatePass" class="field gate-field" type="password" autocomplete="current-password" placeholder="就是你设置的那个口令" maxlength="72">
+      <label class="gate-remember"><input id="gateRemember" type="checkbox" checked><span>在这台设备上记住口令</span></label>
+      <p class="gate-error" id="gateError" role="alert" hidden></p>
+      <button id="gateUnlockBtn" class="btn gate-btn" type="button">进入工作台</button>
+      <p class="gate-hint" id="gateHint">这台设备里保存着上次同步下来的加密内容，输入口令就会解开，不需要联网。</p>
+    </div>
+
+    <div id="gateRestore" class="gate-body" hidden>
+      <p class="gate-file" id="gateRestoreFile"></p>
+      <label class="gate-label" for="gateRestorePass">输入这份备份的口令</label>
+      <input id="gateRestorePass" class="field gate-field" type="password" autocomplete="off" maxlength="72">
+      <label class="gate-label" for="gateRestoreToken">GitHub 令牌（备份会存进你的私密 Gist）</label>
+      <input id="gateRestoreToken" class="field gate-field" type="password" autocomplete="off" placeholder="粘贴 ghp_ 开头的那一串" maxlength="255">
+      <p class="gate-help"><a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=my-workbench" target="_blank" rel="noopener noreferrer">点这里生成令牌</a>：只勾 gist。</p>
+      <label class="gate-remember"><input id="gateRemember3" type="checkbox" checked><span>在这台设备上记住口令</span></label>
+      <p class="gate-error" id="gateError3" role="alert" hidden></p>
+      <button id="gateRestoreBtn" class="btn gate-btn" type="button">用备份恢复</button>
+      <button id="gateRestoreCancel" class="gate-link" type="button">返回</button>
+    </div>
+
+    <div id="gateOffline" class="gate-body" hidden>
+      <p class="gate-error" id="gateOfflineText"></p>
+      <button id="gateRetryBtn" class="btn gate-btn" type="button">重试连接</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-mask" id="sheetMask" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <header class="sheet-head">
+      <h2 class="sheet-title" id="sheetTitle">设置与备份</h2>
+      <button type="button" class="sheet-close" id="sheetClose" aria-label="关闭">×</button>
+    </header>
+    <p class="sheet-state" id="sheetState">…</p>
+    <div class="sheet-actions">
+      <button type="button" class="btn sheet-btn" id="sheetSyncBtn">立即同步</button>
+      <button type="button" class="btn sheet-btn" id="sheetPairBtn">显示同步码（给手机用）</button>
+      <button type="button" class="btn sheet-btn" id="sheetExportBtn">导出加密备份</button>
+      <button type="button" class="btn sheet-btn" id="sheetImportBtn">从备份恢复</button>
+      <button type="button" class="btn sheet-btn" id="sheetLockBtn">锁定并清除本机口令</button>
+    </div>
+    <div class="sheet-token">
+      <button type="button" class="gate-link" id="sheetTokenToggle">GitHub 令牌失效了？点这里更新</button>
+      <div id="sheetTokenBox" hidden>
+        <input id="sheetTokenInput" class="field" type="password" autocomplete="off" placeholder="粘贴新生成的令牌（只勾 gist）" maxlength="255">
+        <button type="button" class="btn sheet-btn" id="sheetTokenSave">保存并重新同步</button>
+      </div>
+    </div>
+    <p class="sheet-note">备份文件本身就是密文，放在网盘、U 盘或发给自己都行；没有口令谁也打不开。同步用的 Gist 里存的也只是同样的乱码。</p>
+  </div>
+</div>
+
+<div class="sheet-mask" id="pairMask" hidden>
+  <div class="sheet pair-sheet" role="dialog" aria-modal="true" aria-labelledby="pairTitle">
+    <header class="sheet-head">
+      <h2 class="sheet-title" id="pairTitle">同步码</h2>
+      <button type="button" class="sheet-close" id="pairClose" aria-label="关闭">×</button>
+    </header>
+    <p class="pair-tip">在手机（或另一台设备）打开同一个网址，选「用同步码连接」，把下面这串原样粘贴进去，再输入你设的口令，就会看到同一份内容。</p>
+    <textarea id="pairCode" class="field pair-code" rows="4" readonly spellcheck="false"></textarea>
+    <button type="button" class="btn pair-copy" id="pairCopyBtn">复制同步码</button>
+    <p class="sheet-note">同步码里只有「保险箱位置 + 存取令牌」，没有口令：拿到它的人可以读写你的加密保险箱，但看到的只是乱码。别发到公开的地方；如果泄露，到 GitHub 删掉旧令牌、重新生成一个，再在「设置 → 更新令牌」里换上即可。</p>
+  </div>
+</div>
+
+<input type="file" id="gateFile" accept="application/json,.json" hidden>
+<input type="file" id="sheetFile" accept="application/json,.json" hidden>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  'use strict';
+
+/* ================= crypto helpers (WebCrypto: PBKDF2 + AES-GCM) ================= */
+
+function cryptoAvailable() {
+  return !!(window.crypto && window.crypto.subtle && window.crypto.getRandomValues &&
+    typeof window.TextEncoder === 'function' && typeof window.TextDecoder === 'function' && typeof window.btoa === 'function');
+}
+
+function randomBytes(n) {
+  var a = new Uint8Array(n);
+  window.crypto.getRandomValues(a);
+  return a;
+}
+
+function toB64(bytes) {
+  var s = '';
+  for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+  return window.btoa(s);
+}
+
+function fromB64(text) {
+  var bin = window.atob(String(text || ''));
+  var out = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+function utf8Encode(text) { return new TextEncoder().encode(text); }
+
+function utf8Decode(buf) { return new TextDecoder().decode(buf); }
+
+function newId(prefix) {
+  var b = randomBytes(8);
+  var s = '';
+  for (var i = 0; i < b.length; i++) s += ('0' + b[i].toString(16)).slice(-2);
+  return prefix + '-' + s;
+}
+
+/* passphrase + salt -> AES-GCM 256 key (PBKDF2-SHA256) */
+function deriveKey(pass, saltBytes, iterations) {
+  return window.crypto.subtle.importKey('raw', utf8Encode(String(pass)), 'PBKDF2', false, ['deriveKey'])
+    .then(function (base) {
+      return window.crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: saltBytes, iterations: iterations, hash: 'SHA-256' },
+        base,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
+    });
+}
+
+/* JSON -> base64(iv[12] + ciphertext+tag) */
+function encryptJSON(key, obj) {
+  var iv = randomBytes(12);
+  return window.crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, utf8Encode(JSON.stringify(obj)))
+    .then(function (buf) {
+      var body = new Uint8Array(buf);
+      var out = new Uint8Array(iv.length + body.length);
+      out.set(iv, 0);
+      out.set(body, iv.length);
+      return toB64(out);
+    });
+}
+
+/* base64(iv+ciphertext) -> JSON object, or null when the key is wrong / data is broken */
+function decryptJSON(key, payload) {
+  if (!key || !payload) return Promise.resolve(null);
+  var raw;
+  try { raw = fromB64(payload); } catch (err) { return Promise.resolve(null); }
+  if (raw.length < 29) return Promise.resolve(null);
+  var iv = raw.slice(0, 12);
+  var body = raw.slice(12);
+  return window.crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv }, key, body)
+    .then(function (buf) {
+      try { return JSON.parse(utf8Decode(buf)); } catch (err) { return null; }
+    })
+    .catch(function () { return null; });
+}
+
+/* ================= personal workbench · encrypted vault app (GitHub Gist sync) ================= */
+
+var GIST_FILE = 'workbench.enc.json';
+var GIST_API = 'https://api.github.com';
+
+var SYNC_KEY = 'wb_pd_sync_v2';
+var CACHE_KEY = 'wb_pd_vault_v2';
+var DRAFT_TASK = 'wb_personal_desk_draft_task';
+var DRAFT_HABIT = 'wb_personal_desk_draft_habit';
+var DRAFT_NOTE = 'wb_personal_desk_draft_note';
+var TAB_KEY = 'wb_personal_desk_tab';
+var TIP_KEY = 'wb_personal_desk_tip_hidden';
+
+var ITERATIONS = 210000;
+
+var WEEKDAYS = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+var PRIORITIES = ['高', '中', '低'];
+var TAGS = ['灵感', '备忘', '摘录', '其他'];
+
+var state = { tasks: [], habits: [], notes: [] };
+var ui = { ready: false };
+var dom = {};
+var currentTab = 'tasks';
+var toastTimer = null;
+var syncTimer = null;
+var syncChain = Promise.resolve();
+var flushChain = Promise.resolve();
+var syncState = { active: 0, error: false, lastOk: null };
+
+/* Where the encrypted vault lives (gist id) and the write token; kept on this device only. */
+var syncCfg = null;
+
+var vault = {
+  locked: true,
+  key: null,
+  salt: '',
+  iter: ITERATIONS,
+  pass: '',
+  remember: false,
+  gistId: '',
+  meta: null,
+  items: {},
+  ct: {}
+};
+var cacheDoc = null;
+var pendingBackup = null;
+var gateMode = 'check';
+
+/* ================= tiny helpers ================= */
+
+function $(id) { return document.getElementById(id); }
+
+function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+
+function isEmpty(v) { return v === undefined || v === null || v === ''; }
+
+function clearNode(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+
+function el(tag, className, text) {
+  var node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined && text !== null) node.textContent = text;
+  return node;
+}
+
+function toast(msg, isError) {
+  if (!dom.toast) return;
+  dom.toast.textContent = msg;
+  dom.toast.className = 'toast show' + (isError ? ' error' : '');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { dom.toast.className = 'toast'; }, 2800);
+}
+
+function setBusy(btn, busy, label) {
+  if (!btn) return;
+  btn.disabled = !!busy;
+  btn.textContent = label;
+}
+
+/* Local writes are instant; briefly disable the button so a double tap cannot add the same thing twice. */
+function guardDoubleClick(btn) {
+  if (!btn) return;
+  btn.disabled = true;
+  setTimeout(function () { btn.disabled = false; }, 350);
+}
+
+function delay(ms) {
+  return new Promise(function (resolve) { setTimeout(resolve, ms); });
+}
+
+/* ================= sync status ================= */
+
+function renderSync() {
+  updateSheetState();
+  if (!dom.syncLine) return;
+  var cls = 'sync-line';
+  var text = '已锁定 · 输入口令后显示内容';
+  if (!vault.locked) {
+    if (!canSync()) {
+      cls += ' is-error';
+      text = '还没有连接同步 · 内容只存在本机';
+    } else if (syncState.active > 0) {
+      cls += ' is-syncing';
+      text = '正在加密同步…';
+    } else if (syncState.error) {
+      cls += ' is-error';
+      text = '同步失败 · 内容已存在本机 · 点此重试';
+    } else if (syncState.lastOk) {
+      cls += ' is-ok';
+      text = '已加密同步 · ' + pad2(syncState.lastOk.getHours()) + ':' + pad2(syncState.lastOk.getMinutes());
+    } else {
+      text = '已解锁 · 等待首次同步…';
+    }
+  }
+  dom.syncLine.className = cls;
+  if (dom.syncText) dom.syncText.textContent = text;
+}
+
+/* ================= time ================= */
+
+function toLocalKey(d) {
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+}
+
+function todayKey() { return toLocalKey(new Date()); }
+
+function parseDate(value) {
+  if (isEmpty(value)) return null;
+  var d = new Date(value);
+  return isNaN(d.getTime()) ? null : d;
+}
+
+function fmtNoteTime(value) {
+  var d = parseDate(value);
+  if (!d) return '';
+  var now = new Date();
+  var day = (d.getMonth() + 1) + '月' + d.getDate() + '日';
+  if (d.getFullYear() !== now.getFullYear()) return d.getFullYear() + '年' + day;
+  return day + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+
+function updateClock() {
+  var now = new Date();
+  if (dom.todayLabel) {
+    dom.todayLabel.textContent = (now.getMonth() + 1) + '月' + now.getDate() + '日 · ' + WEEKDAYS[now.getDay()];
+  }
+  if (dom.clock) {
+    dom.clock.textContent = pad2(now.getHours()) + ':' + pad2(now.getMinutes()) + ':' + pad2(now.getSeconds());
+  }
+  if (dom.greeting) {
+    var h = now.getHours();
+    var g = '晚上好';
+    if (h < 5) g = '夜深了';
+    else if (h < 9) g = '早上好';
+    else if (h < 12) g = '上午好';
+    else if (h < 14) g = '中午好';
+    else if (h < 18) g = '下午好';
+    dom.greeting.textContent = g;
+  }
+}
+
+/* ================= drafts (localStorage) ================= */
+
+function readDraft(key) {
+  try {
+    var raw = window.localStorage.getItem(key);
+    if (!raw) return null;
+    var obj = JSON.parse(raw);
+    return obj && typeof obj === 'object' ? obj : null;
+  } catch (err) { return null; }
+}
+
+var draftTimers = {};
+
+function writeDraft(key, obj) {
+  try { window.localStorage.setItem(key, JSON.stringify(obj)); } catch (err) { /* storage unavailable */ }
+}
+
+function clearDraft(key) {
+  if (draftTimers[key]) { clearTimeout(draftTimers[key]); draftTimers[key] = null; }
+  try { window.localStorage.removeItem(key); } catch (err) { /* storage unavailable */ }
+}
+
+function bindDraft(inputs, key, collect) {
+  function save() {
+    if (draftTimers[key]) clearTimeout(draftTimers[key]);
+    draftTimers[key] = setTimeout(function () {
+      draftTimers[key] = null;
+      writeDraft(key, collect());
+    }, 300);
+  }
+  for (var i = 0; i < inputs.length; i++) {
+    inputs[i].addEventListener('input', save);
+    inputs[i].addEventListener('change', save);
+  }
+}
+
+function restoreTextDrafts() {
+  var dTask = readDraft(DRAFT_TASK);
+  if (dTask && typeof dTask.text === 'string' && dom.taskInput) dom.taskInput.value = dTask.text;
+  if (dTask && dTask.priority && PRIORITIES.indexOf(dTask.priority) !== -1 && dom.taskPriority) dom.taskPriority.value = dTask.priority;
+  var dHabit = readDraft(DRAFT_HABIT);
+  if (dHabit && typeof dHabit.text === 'string' && dom.habitInput) dom.habitInput.value = dHabit.text;
+  var dNote = readDraft(DRAFT_NOTE);
+  if (dNote && typeof dNote.content === 'string' && dom.noteInput) dom.noteInput.value = dNote.content;
+  if (dNote && dNote.tag && TAGS.indexOf(dNote.tag) !== -1 && dom.noteTag) dom.noteTag.value = dNote.tag;
+}
+
+/* ================= local ciphertext cache ================= */
+
+function loadCache() {
+  var doc = null;
+  try {
+    var raw = window.localStorage.getItem(CACHE_KEY);
+    if (raw) doc = JSON.parse(raw);
+  } catch (err) { doc = null; }
+  if (!doc || doc.v !== 2 || !doc.salt || !doc.meta || !doc.meta.ct || !doc.items || typeof doc.items !== 'object') {
+    cacheDoc = null;
+    return;
+  }
+  cacheDoc = doc;
+  vault.salt = String(doc.salt);
+  vault.iter = Number(doc.iter) || ITERATIONS;
+  vault.gistId = String(doc.gistId || '');
+  vault.meta = {
+    ts: Number(doc.meta.ts) || 0,
+    ct: String(doc.meta.ct || '')
+  };
+  vault.remember = doc.remember === true;
+  vault.pass = (doc.remember === true && typeof doc.pass === 'string') ? doc.pass : '';
+  vault.ct = {};
+  var ids = Object.keys(doc.items);
+  for (var i = 0; i < ids.length; i++) {
+    var c = doc.items[ids[i]] || {};
+    if (!c.ct) continue;
+    vault.ct[ids[i]] = { ct: String(c.ct), ts: Number(c.ts) || 0 };
+  }
+}
+
+function persistLocal() {
+  if (!vault.salt || !vault.meta) return;
+  var doc = {
+    v: 2,
+    gistId: vault.gistId || '',
+    salt: vault.salt,
+    iter: vault.iter,
+    remember: vault.remember === true,
+    pass: vault.remember === true ? String(vault.pass || '') : '',
+    lastSync: syncState.lastOk ? syncState.lastOk.getTime() : 0,
+    meta: vault.meta,
+    items: vault.ct
+  };
+  try { window.localStorage.setItem(CACHE_KEY, JSON.stringify(doc)); } catch (err) {
+    console.error('[workbench] 本机缓存写入失败:', err);
+  }
+  cacheDoc = doc;
+}
+
+/* Encrypt any plaintext item whose ciphertext is missing or out of date, then save the cache. */
+function flushLocal() {
+  if (vault.locked || !vault.key) return Promise.resolve();
+  var ids = Object.keys(vault.ct);
+  var chain = Promise.resolve();
+  ids.forEach(function (id) {
+    var c = vault.ct[id];
+    if (!c || c.ct) return;
+    var plain = vault.items[id];
+    if (!plain) return;
+    var snap = JSON.parse(JSON.stringify(plain));
+    var snapTs = snap.updatedAt || c.ts;
+    chain = chain.then(function () {
+      return encryptJSON(vault.key, snap).then(function (ct) {
+        var cur = vault.ct[id];
+        if (cur && cur.ts === snapTs && !cur.ct) cur.ct = ct;
+      });
+    });
+  });
+  return chain.then(function () { persistLocal(); });
+}
+
+function scheduleFlush() {
+  flushChain = flushChain.then(flushLocal).catch(function (err) {
+    console.error('[workbench] 本机加密保存失败:', err);
+  });
+  return flushChain;
+}
+
+/* ================= collections & rendering data ================= */
+
+function deriveCollections() {
+  var tasks = [], habits = [], notes = [];
+  var ids = Object.keys(vault.items);
+  for (var i = 0; i < ids.length; i++) {
+    var it = vault.items[ids[i]];
+    if (!it || it.deleted) continue;
+    if (it.kind === 'task') tasks.push(it);
+    else if (it.kind === 'habit') habits.push(it);
+    else if (it.kind === 'note') notes.push(it);
+  }
+  state.tasks = tasks;
+  state.habits = habits;
+  state.notes = notes;
+}
+
+function prioClass(level) {
+  if (level === '高') return 'prio-high';
+  if (level === '中') return 'prio-mid';
+  if (level === '低') return 'prio-low';
+  return 'prio-plain';
+}
+
+function tagClass(tag) {
+  if (tag === '灵感') return 'tag-idea';
+  if (tag === '备忘') return 'tag-memo';
+  if (tag === '摘录') return 'tag-quote';
+  return 'tag-other';
+}
+
+/* ================= writes (local first, encrypted sync after) ================= */
+
+function touchItem(it) {
+  if (!it || vault.locked) return;
+  it.updatedAt = Date.now();
+  vault.items[it.id] = it;
+  var c = vault.ct[it.id];
+  if (!c) {
+    vault.ct[it.id] = { ct: '', ts: it.updatedAt };
+  } else {
+    c.ts = it.updatedAt;
+    c.ct = '';
+  }
+  deriveCollections();
+  renderAll();
+  scheduleFlush();
+  scheduleSync(500);
+}
+
+function commitNew(item) {
+  vault.items[item.id] = item;
+  touchItem(item);
+}
+
+function toggleTask(task, nextChecked, checkbox) {
+  var it = vault.items[task.id];
+  if (vault.locked || !it || it.deleted) { checkbox.checked = !nextChecked; return; }
+  it.done = !!nextChecked;
+  touchItem(it);
+}
+
+function toggleHabit(habit) {
+  var it = vault.items[habit.id];
+  if (vault.locked || !it || it.deleted) return;
+  var checked = habitCheckedToday(it);
+  var count = habitCountOf(it);
+  if (checked) {
+    it.lastDate = '';
+    it.count = Math.max(0, count - 1);
+  } else {
+    it.lastDate = todayKey();
+    it.count = count + 1;
+  }
+  touchItem(it);
+}
+
+function removeItem(id) {
+  var it = vault.items[id];
+  if (vault.locked || !it || it.deleted) return;
+  it.deleted = true;
+  touchItem(it);
+  toast('已删除');
+}
+
+function setDeleteIdle(btn) {
+  btn.setAttribute('data-armed', '0');
+  btn.classList.remove('armed');
+  btn.textContent = '×';
+  if (btn._timer) { clearTimeout(btn._timer); btn._timer = null; }
+}
+
+/* First click arms the button, second click within 3.2s really deletes. */
+function armAndRun(btn, run) {
+  if (btn.getAttribute('data-armed') === '1') {
+    setDeleteIdle(btn);
+    run();
+    return;
+  }
+  btn.setAttribute('data-armed', '1');
+  btn.classList.add('armed');
+  btn.textContent = '确认删除';
+  btn._timer = setTimeout(function () { setDeleteIdle(btn); }, 3200);
+}
+
+/* ================= form submits ================= */
+
+function onTaskSubmit(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  var text = String(dom.taskInput.value || '').replace(/^\s+|\s+$/g, '');
+  if (!text) { toast('先写下要做的事吧'); dom.taskInput.focus(); return; }
+  if (vault.locked) { toast('先解锁工作台', true); return; }
+  var now = Date.now();
+  var item = {
+    id: newId('t'),
+    kind: 'task',
+    text: text,
+    priority: dom.taskPriority.value || '中',
+    done: false,
+    createdAt: now,
+    updatedAt: now
+  };
+  guardDoubleClick(dom.taskAddBtn);
+  dom.taskForm.reset();
+  dom.taskPriority.value = '中';
+  clearDraft(DRAFT_TASK);
+  commitNew(item);
+  toast('已加入待办清单');
+}
+
+function onHabitSubmit(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  var text = String(dom.habitInput.value || '').replace(/^\s+|\s+$/g, '');
+  if (!text) { toast('写下想养成的习惯吧'); dom.habitInput.focus(); return; }
+  if (vault.locked) { toast('先解锁工作台', true); return; }
+  for (var i = 0; i < state.habits.length; i++) {
+    if (state.habits[i].text === text) { toast('这个习惯已经在列表里了'); dom.habitInput.select(); return; }
+  }
+  var now = Date.now();
+  var item = {
+    id: newId('h'),
+    kind: 'habit',
+    text: text,
+    count: 0,
+    lastDate: '',
+    createdAt: now,
+    updatedAt: now
+  };
+  guardDoubleClick(dom.habitAddBtn);
+  dom.habitForm.reset();
+  clearDraft(DRAFT_HABIT);
+  commitNew(item);
+  toast('已添加，今天就可以打卡了');
+}
+
+function onNoteSubmit(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  var content = String(dom.noteInput.value || '').replace(/^\s+|\s+$/g, '');
+  if (!content) { toast('写点什么再记下来吧'); dom.noteInput.focus(); return; }
+  if (vault.locked) { toast('先解锁工作台', true); return; }
+  var now = Date.now();
+  var item = {
+    id: newId('n'),
+    kind: 'note',
+    text: content,
+    tag: dom.noteTag.value || '备忘',
+    createdAt: now,
+    updatedAt: now
+  };
+  guardDoubleClick(dom.noteSaveBtn);
+  dom.noteForm.reset();
+  dom.noteTag.value = '备忘';
+  clearDraft(DRAFT_NOTE);
+  commitNew(item);
+  toast('已记下');
+}
+
+function bindForms() {
+  dom.taskForm.addEventListener('submit', onTaskSubmit);
+  dom.habitForm.addEventListener('submit', onHabitSubmit);
+  dom.noteForm.addEventListener('submit', onNoteSubmit);
+  dom.noteInput.addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.keyCode === 13) && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault();
+      onNoteSubmit(e);
+    }
+  });
+  bindDraft([dom.taskInput, dom.taskPriority], DRAFT_TASK, function () {
+    return { text: dom.taskInput.value, priority: dom.taskPriority.value };
+  });
+  bindDraft([dom.habitInput], DRAFT_HABIT, function () {
+    return { text: dom.habitInput.value };
+  });
+  bindDraft([dom.noteInput, dom.noteTag], DRAFT_NOTE, function () {
+    return { content: dom.noteInput.value, tag: dom.noteTag.value };
+  });
+}
+
+/* ================= rendering ================= */
+
+function stateRow(title, sub) {
+  var li = el('li', 'state');
+  li.appendChild(el('p', 'state-title', title));
+  if (sub) li.appendChild(el('p', 'state-sub', sub));
+  return li;
+}
+
+function taskRank(level) {
+  if (level === '高') return 0;
+  if (level === '中') return 1;
+  if (level === '低') return 2;
+  return 3;
+}
+
+function compareTasks(a, b) {
+  var ca = a.done === true ? 1 : 0;
+  var cb = b.done === true ? 1 : 0;
+  if (ca !== cb) return ca - cb;
+  var pa = taskRank(a.priority);
+  var pb = taskRank(b.priority);
+  if (pa !== pb) return pa - pb;
+  return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
+}
+
+function buildTaskRow(task) {
+  var done = task.done === true;
+  var li = el('li', 'task' + (done ? ' is-done' : ''));
+
+  var label = el('label', 'task-check');
+  var input = document.createElement('input');
+  input.type = 'checkbox';
+  input.checked = done;
+  input.setAttribute('aria-label', done ? '标记为未完成' : '标记为已完成');
+  label.appendChild(input);
+  label.appendChild(el('span', 'task-box'));
+
+  var title = el('span', 'task-title', String(task.text || ''));
+
+  var prio = null;
+  if (task.priority) prio = el('span', 'prio ' + prioClass(task.priority), task.priority);
+
+  var del = el('button', 'del', '×');
+  del.type = 'button';
+  del.setAttribute('aria-label', '删除待办');
+  del.setAttribute('data-armed', '0');
+
+  input.addEventListener('change', function () { toggleTask(task, input.checked, input); });
+  del.addEventListener('click', function () {
+    armAndRun(del, function () { removeItem(task.id); });
+  });
+
+  li.appendChild(label);
+  li.appendChild(title);
+  if (prio) li.appendChild(prio);
+  li.appendChild(del);
+  return li;
+}
+
+function renderTasks() {
+  var list = dom.taskList;
+  if (!list) return;
+  clearNode(list);
+  dom.taskCount.textContent = (ui.ready && state.tasks.length) ? '共 ' + state.tasks.length + ' 项' : '';
+
+  if (!ui.ready) {
+    list.appendChild(stateRow('内容已上锁', '输入口令后，今天的待办会显示在这里。'));
+    return;
+  }
+  if (!state.tasks.length) {
+    list.appendChild(stateRow('还没有待办', '把第一件小事写在上面的输入框里吧。'));
+    return;
+  }
+  var sorted = state.tasks.slice().sort(compareTasks);
+  var frag = document.createDocumentFragment();
+  for (var i = 0; i < sorted.length; i++) frag.appendChild(buildTaskRow(sorted[i]));
+  list.appendChild(frag);
+}
+
+function habitCheckedToday(habit) {
+  return !!habit && habit.lastDate === todayKey();
+}
+
+function habitCountOf(habit) {
+  var n = Number(habit && habit.count);
+  return isNaN(n) || n < 0 ? 0 : n;
+}
+
+function buildHabitRow(habit) {
+  var checked = habitCheckedToday(habit);
+  var count = habitCountOf(habit);
+  var li = el('li', 'habit' + (checked ? ' is-today' : ''));
+
+  var check = el('button', 'habit-check' + (checked ? ' done' : ''));
+  check.type = 'button';
+  check.setAttribute('aria-pressed', checked ? 'true' : 'false');
+  check.setAttribute('aria-label', (checked ? '取消今日打卡：' : '今日打卡：') + String(habit.text || ''));
+  check.appendChild(el('span', 'habit-check-mark'));
+
+  var info = el('div', 'habit-info');
+  info.appendChild(el('span', 'habit-name', String(habit.text || '')));
+  info.appendChild(el('span', 'habit-meta', checked ? ('今日已打卡 · 累计 ' + count + ' 次') : ('累计 ' + count + ' 次')));
+
+  var del = el('button', 'del', '×');
+  del.type = 'button';
+  del.setAttribute('aria-label', '删除习惯');
+  del.setAttribute('data-armed', '0');
+
+  check.addEventListener('click', function () { toggleHabit(habit); });
+  del.addEventListener('click', function () {
+    armAndRun(del, function () { removeItem(habit.id); });
+  });
+
+  li.appendChild(check);
+  li.appendChild(info);
+  li.appendChild(del);
+  return li;
+}
+
+function renderHabits() {
+  var list = dom.habitList;
+  if (!list) return;
+  clearNode(list);
+
+  if (ui.ready && state.habits.length) {
+    var total = state.habits.length;
+    var done = 0;
+    for (var i = 0; i < total; i++) { if (habitCheckedToday(state.habits[i])) done++; }
+    dom.habitCount.textContent = '今日 ' + done + ' / ' + total;
+  } else {
+    dom.habitCount.textContent = '';
+  }
+
+  if (!ui.ready) {
+    list.appendChild(stateRow('内容已上锁', '输入口令后，你的打卡记录会显示在这里。'));
+    return;
+  }
+  if (!state.habits.length) {
+    list.appendChild(stateRow('还没有打卡习惯', '先添加一个小习惯，比如早起喝一杯温水。'));
+    return;
+  }
+  var sorted = state.habits.slice().sort(function (a, b) {
+    return (Number(a.createdAt) || 0) - (Number(b.createdAt) || 0);
+  });
+  var frag = document.createDocumentFragment();
+  for (i = 0; i < sorted.length; i++) frag.appendChild(buildHabitRow(sorted[i]));
+  list.appendChild(frag);
+}
+
+function buildNoteRow(note) {
+  var li = el('li', 'note');
+  li.appendChild(el('p', 'note-content', String(note.text || '')));
+
+  var foot = el('div', 'note-foot');
+  if (note.tag) foot.appendChild(el('span', 'tag ' + tagClass(note.tag), String(note.tag)));
+  foot.appendChild(el('span', 'note-time', fmtNoteTime(note.createdAt)));
+
+  var del = el('button', 'del', '×');
+  del.type = 'button';
+  del.setAttribute('aria-label', '删除笔记');
+  del.setAttribute('data-armed', '0');
+  del.addEventListener('click', function () {
+    armAndRun(del, function () { removeItem(note.id); });
+  });
+  foot.appendChild(del);
+
+  li.appendChild(foot);
+  return li;
+}
+
+function renderNotes() {
+  var list = dom.noteList;
+  if (!list) return;
+  clearNode(list);
+  dom.noteCount.textContent = (ui.ready && state.notes.length) ? '共 ' + state.notes.length + ' 条' : '';
+
+  if (!ui.ready) {
+    list.appendChild(stateRow('内容已上锁', '输入口令后，你的随手记会显示在这里。'));
+    return;
+  }
+  if (!state.notes.length) {
+    list.appendChild(stateRow('还没有随手记', '想法、备忘或一句摘录，都可以先放在这里。'));
+    return;
+  }
+  var sorted = state.notes.slice().sort(function (a, b) {
+    return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
+  });
+  var frag = document.createDocumentFragment();
+  for (var i = 0; i < sorted.length; i++) frag.appendChild(buildNoteRow(sorted[i]));
+  list.appendChild(frag);
+}
+
+function renderStats() {
+  if (!dom.statTasksNum) return;
+  if (ui.ready) {
+    var total = state.tasks.length;
+    var done = 0;
+    for (var i = 0; i < total; i++) { if (state.tasks[i].done === true) done++; }
+    dom.statTasksNum.textContent = done + ' / ' + total;
+    if (dom.tabNumTasks) dom.tabNumTasks.textContent = done + '/' + total;
+
+    var hTotal = state.habits.length;
+    var hDone = 0;
+    for (i = 0; i < hTotal; i++) { if (habitCheckedToday(state.habits[i])) hDone++; }
+    dom.statHabitsNum.textContent = hDone + ' / ' + hTotal;
+    if (dom.tabNumHabits) dom.tabNumHabits.textContent = hDone + '/' + hTotal;
+
+    dom.statNotesNum.textContent = String(state.notes.length);
+    if (dom.tabNumNotes) dom.tabNumNotes.textContent = String(state.notes.length);
+  } else {
+    dom.statTasksNum.textContent = '–';
+    dom.statHabitsNum.textContent = '–';
+    dom.statNotesNum.textContent = '–';
+    if (dom.tabNumTasks) dom.tabNumTasks.textContent = '';
+    if (dom.tabNumHabits) dom.tabNumHabits.textContent = '';
+    if (dom.tabNumNotes) dom.tabNumNotes.textContent = '';
+  }
+}
+
+function renderAll() {
+  renderTasks();
+  renderHabits();
+  renderNotes();
+  renderStats();
+  renderSync();
+}
+
+/* ================= tabs & tip ================= */
+
+function setTab(name) {
+  if (name !== 'tasks' && name !== 'habits' && name !== 'notes') name = 'tasks';
+  currentTab = name;
+  if (dom.grid) dom.grid.setAttribute('data-mobile-tab', name);
+  var tabs = dom.tabs ? dom.tabs.querySelectorAll('.tab') : [];
+  for (var i = 0; i < tabs.length; i++) {
+    var on = tabs[i].getAttribute('data-tab') === name;
+    tabs[i].className = 'tab' + (on ? ' is-active' : '');
+    tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+  }
+  try { window.localStorage.setItem(TAB_KEY, name); } catch (err) { /* storage unavailable */ }
+}
+
+function scrollToGrid() {
+  if (!dom.grid) return;
+  var tabsH = dom.tabs ? dom.tabs.offsetHeight : 0;
+  var cur = window.pageYOffset || document.documentElement.scrollTop || 0;
+  var top = dom.grid.getBoundingClientRect().top + cur - tabsH - 14;
+  if (top < 0) top = 0;
+  if (cur > top + 4) {
+    try { window.scrollTo({ top: top, behavior: 'smooth' }); }
+    catch (err) { window.scrollTo(0, top); }
+  }
+}
+
+function bindTabs() {
+  if (!dom.tabs) return;
+  dom.tabs.addEventListener('click', function (e) {
+    var node = e.target;
+    while (node && node !== dom.tabs && !node.getAttribute('data-tab')) node = node.parentNode;
+    if (!node || node === dom.tabs) return;
+    var name = node.getAttribute('data-tab');
+    if (name !== currentTab) setTab(name);
+    scrollToGrid();
+  });
+  var saved = '';
+  try { saved = window.localStorage.getItem(TAB_KEY) || ''; } catch (err) { /* storage unavailable */ }
+  setTab(saved || 'tasks');
+}
+
+function setupTip() {
+  if (!dom.installTip) return;
+  var hidden = false;
+  try { hidden = window.localStorage.getItem(TIP_KEY) === '1'; } catch (err) { /* storage unavailable */ }
+  dom.installTip.hidden = hidden;
+  if (dom.installTipClose) {
+    dom.installTipClose.addEventListener('click', function () {
+      dom.installTip.hidden = true;
+      try { window.localStorage.setItem(TIP_KEY, '1'); } catch (err) { /* storage unavailable */ }
+    });
+  }
+}
+
+/* ================= gist transport · your own secret gist ================= */
+
+function loadSyncCfg() {
+  try {
+    var raw = window.localStorage.getItem(SYNC_KEY);
+    if (!raw) return null;
+    var o = JSON.parse(raw);
+    if (o && typeof o.gistId === 'string' && o.gistId && typeof o.token === 'string' && o.token) {
+      return { gistId: o.gistId, token: o.token };
+    }
+  } catch (err) { /* storage unavailable */ }
+  return null;
+}
+
+function saveSyncCfg(cfg) {
+  syncCfg = (cfg && cfg.gistId && cfg.token) ? { gistId: String(cfg.gistId), token: String(cfg.token) } : null;
+  try {
+    if (syncCfg) window.localStorage.setItem(SYNC_KEY, JSON.stringify({ v: 1, gistId: syncCfg.gistId, token: syncCfg.token }));
+    else window.localStorage.removeItem(SYNC_KEY);
+  } catch (err) { console.error('[workbench] 同步配置写入失败:', err); }
+}
+
+function canSync() {
+  return !!(syncCfg && syncCfg.gistId && syncCfg.token && vault.gistId && syncCfg.gistId === vault.gistId);
+}
+
+/* The sync code carries only "where the vault is" + the write token; never the passphrase. */
+function encodeSyncCode(cfg) {
+  return 'WB1.' + window.btoa(JSON.stringify({ g: cfg.gistId, t: cfg.token }));
+}
+
+function decodeSyncCode(text) {
+  var s = String(text || '').replace(/\s+/g, '');
+  if (!s) return null;
+  if (s.indexOf('WB1.') === 0) s = s.slice(4);
+  var obj = null;
+  try { obj = JSON.parse(window.atob(s)); } catch (err) { obj = null; }
+  if (!obj || typeof obj.g !== 'string' || typeof obj.t !== 'string' || !obj.g || !obj.t) return null;
+  return { gistId: obj.g, token: obj.t };
+}
+
+function ghError(status, data) {
+  var e = new Error('github-' + status);
+  e.status = status;
+  if (status === 401) e.code = 'token';
+  else if (status === 404) e.code = 'missing';
+  else if (status === 403) e.code = 'forbidden';
+  else if (status === 422) e.code = 'rejected';
+  else e.code = 'server';
+  e.detail = data && data.message ? String(data.message) : '';
+  return e;
+}
+
+function ghErrorText(err, fallback) {
+  var code = err && err.code;
+  if (code === 'token') return 'GitHub 令牌无效或已过期，请重新生成一个再填进来';
+  if (code === 'missing') return '找不到云端的保险箱：同步码不对，或者它已经被删除';
+  if (code === 'forbidden') return 'GitHub 拒绝了请求：令牌权限不够或操作太频繁';
+  if (code === 'network') return '连不上 GitHub，检查网络后再试';
+  if (code === 'rejected') return 'GitHub 没有接受这次保存，请检查令牌权限';
+  if (code === 'format') return '云端保险箱的内容格式不对，可能被手动改过';
+  return fallback || '同步出错了，稍后再试一次';
+}
+
+function ghRequest(method, path, body, token) {
+  var headers = { 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+  if (token) headers['Authorization'] = 'Bearer ' + token;
+  var opts = { method: method, headers: headers, cache: 'no-store' };
+  if (body !== undefined) {
+    headers['Content-Type'] = 'application/json';
+    opts.body = JSON.stringify(body);
+  }
+  return window.fetch(GIST_API + path, opts).then(function (res) {
+    return res.text().then(function (text) {
+      var data = null;
+      try { data = text ? JSON.parse(text) : null; } catch (err) { data = null; }
+      if (!res.ok) throw ghError(res.status, data);
+      return data;
+    });
+  }, function () {
+    var e = new Error('network');
+    e.code = 'network';
+    throw e;
+  });
+}
+
+function rawGet(url, token) {
+  return window.fetch(url, { headers: { 'Authorization': 'Bearer ' + token }, cache: 'no-store' }).then(function (r) {
+    if (!r.ok) throw ghError(r.status, null);
+    return r.text();
+  }, function () {
+    var e = new Error('network');
+    e.code = 'network';
+    throw e;
+  });
+}
+
+function gistFiles(doc) {
+  var files = {};
+  files[GIST_FILE] = { content: JSON.stringify(doc) };
+  return files;
+}
+
+function createGist(token, doc) {
+  return ghRequest('POST', '/gists', {
+    description: '我的工作台 · 加密数据（请勿公开）',
+    public: false,
+    files: gistFiles(doc)
+  }, token).then(function (data) {
+    if (!data || typeof data.id !== 'string' || !data.id) {
+      var e = new Error('bad-create');
+      e.code = 'server';
+      throw e;
+    }
+    return data.id;
+  });
+}
+
+function updateGist(gistId, token, doc) {
+  return ghRequest('PATCH', '/gists/' + encodeURIComponent(gistId), { files: gistFiles(doc) }, token);
+}
+
+function fetchGistDoc(gistId, token) {
+  return ghRequest('GET', '/gists/' + encodeURIComponent(gistId), undefined, token).then(function (data) {
+    var file = data && data.files ? data.files[GIST_FILE] : null;
+    if (!file) {
+      var e = new Error('no-file');
+      e.code = 'format';
+      throw e;
+    }
+    if (file.truncated && file.raw_url) return rawGet(file.raw_url, token);
+    return String(file.content || '');
+  }).then(function (content) {
+    var doc = null;
+    try { doc = JSON.parse(content); } catch (err) { doc = null; }
+    if (!doc || doc.format !== 'workbench-gist' || doc.v !== 1 || !doc.salt || !doc.check || !doc.items || typeof doc.items !== 'object') {
+      var e = new Error('bad-doc');
+      e.code = 'format';
+      throw e;
+    }
+    return { doc: doc, raw: content };
+  });
+}
+
+/* Canonical shape of the one file kept in the gist: plaintext wrapper (salt / key check) + per-item ciphertext. */
+function normalizeDoc(doc) {
+  var items = {};
+  var src = (doc && doc.items) || {};
+  var ids = Object.keys(src).sort();
+  for (var i = 0; i < ids.length; i++) {
+    var it = src[ids[i]];
+    if (!it || !it.ct) continue;
+    items[ids[i]] = { ct: String(it.ct), ts: Number(it.ts) || 0 };
+  }
+  return {
+    format: 'workbench-gist',
+    v: 1,
+    salt: String(doc.salt),
+    iter: Number(doc.iter) || ITERATIONS,
+    check: String(doc.check),
+    items: items
+  };
+}
+
+function buildSyncDoc() {
+  return normalizeDoc({ salt: vault.salt, iter: vault.iter, check: vault.meta ? vault.meta.ct : '', items: vault.ct });
+}
+
+/* Merge remote items into the local state; for each record the newer updatedAt wins. */
+function mergeRemoteDoc(remoteDoc) {
+  var chain = Promise.resolve();
+  var accepted = false;
+  var remoteItems = (remoteDoc && remoteDoc.items) || {};
+  Object.keys(remoteItems).forEach(function (id) {
+    var rit = remoteItems[id];
+    if (!rit || !rit.ct) return;
+    var rts = Number(rit.ts) || 0;
+    var rct = String(rit.ct);
+    chain = chain.then(function () {
+      var local = vault.ct[id];
+      if (local && (local.ts > rts || (local.ts === rts && local.ct === rct))) return;
+      if (local && local.ts === rts && local.ct !== rct) return;
+      return decryptJSON(vault.key, rct).then(function (plain) {
+        if (!plain || typeof plain !== 'object') return;
+        vault.ct[id] = { ct: rct, ts: rts };
+        vault.items[id] = plain;
+        accepted = true;
+      });
+    });
+  });
+  return chain.then(function () {
+    if (accepted) {
+      deriveCollections();
+      renderAll();
+    }
+    return accepted;
+  });
+}
+
+function doSync() {
+  if (vault.locked || !vault.key || !canSync()) return Promise.resolve();
+  syncState.active += 1;
+  syncState.error = false;
+  renderSync();
+  return scheduleFlush().then(function () {
+    return fetchGistDoc(syncCfg.gistId, syncCfg.token);
+  }).then(function (remote) {
+    if (String(remote.doc.salt) !== String(vault.salt)) {
+      var e = new Error('vault-mismatch');
+      e.code = 'mismatch';
+      throw e;
+    }
+    return mergeRemoteDoc(remote.doc).then(function () {
+      var localDoc = buildSyncDoc();
+      if (JSON.stringify(localDoc) === JSON.stringify(normalizeDoc(remote.doc))) return null;
+      return updateGist(syncCfg.gistId, syncCfg.token, localDoc);
+    });
+  }).then(function () {
+    syncState.active = Math.max(0, syncState.active - 1);
+    syncState.error = false;
+    syncState.lastOk = new Date();
+    renderSync();
+    persistLocal();
+  }, function (err) {
+    syncState.active = Math.max(0, syncState.active - 1);
+    syncState.error = true;
+    renderSync();
+    throw err;
+  });
+}
+
+function scheduleSync(delayMs) {
+  if (vault.locked || !canSync()) { renderSync(); return; }
+  if (syncTimer) clearTimeout(syncTimer);
+  syncTimer = setTimeout(function () {
+    syncTimer = null;
+    requestSync();
+  }, typeof delayMs === 'number' ? delayMs : 700);
+}
+
+function requestSync() {
+  if (vault.locked || !vault.key || !canSync()) { renderSync(); return; }
+  syncChain = syncChain.then(doSync).catch(function (err) {
+    console.error('[workbench] 加密同步失败:', err);
+    if (err && err.code === 'mismatch') toast('云端的保险箱和这台设备的口令对不上，请检查同步码', true);
+    else if (err && err.code === 'token') toast('GitHub 令牌无效或已过期，请在设置里更新', true);
+    else if (err && err.code === 'missing') toast('找不到云端的保险箱，请检查同步码或是否被删除', true);
+    else if (err && err.code === 'network') toast('连不上 GitHub，内容已存在本机，联网后自动补传', true);
+  });
+}
+
+function bindLiveSync() {
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) requestSync();
+  });
+  window.addEventListener('online', function () { requestSync(); });
+  window.addEventListener('pageshow', function (e) {
+    if (e && e.persisted) requestSync();
+  });
+  window.setInterval(function () {
+    if (!document.hidden && !vault.locked && canSync()) requestSync();
+  }, 45000);
+}
+
+/* ================= lock gate ================= */
+
+function showGateError(node, msg) {
+  if (!node) return;
+  node.textContent = msg;
+  node.hidden = false;
+}
+
+function hideGateError(node) {
+  if (!node) return;
+  node.hidden = true;
+  node.textContent = '';
+}
+
+function showGate(view) {
+  gateMode = view;
+  var map = {
+    check: dom.gateCheck,
+    welcome: dom.gateWelcome,
+    create: dom.gateCreate,
+    unlock: dom.gateUnlock,
+    connect: dom.gateConnect,
+    restore: dom.gateRestore,
+    offline: dom.gateOffline
+  };
+  for (var key in map) {
+    if (Object.prototype.hasOwnProperty.call(map, key) && map[key]) map[key].hidden = (key !== view);
+  }
+  if (dom.gate) dom.gate.hidden = false;
+  window.setTimeout(function () {
+    var target = null;
+    if (view === 'create') target = dom.gatePass1;
+    else if (view === 'unlock') target = dom.gatePass;
+    else if (view === 'connect') target = dom.gateSyncCode;
+    else if (view === 'restore') target = dom.gateRestorePass;
+    if (target) { try { target.focus(); } catch (err) { /* ignore */ } }
+  }, 80);
+}
+
+function hideGate() {
+  if (dom.gate) dom.gate.hidden = true;
+}
+
+function setChromeUnlocked(on) {
+  if (dom.appRoot) dom.appRoot.setAttribute('aria-hidden', on ? 'false' : 'true');
+  if (dom.lockBtn) dom.lockBtn.hidden = !on;
+  if (dom.menuBtn) dom.menuBtn.hidden = !on;
+}
+
+function restoreFromLocalCache() {
+  vault.items = {};
+  var ids = Object.keys(vault.ct);
+  var chain = Promise.resolve();
+  ids.forEach(function (id) {
+    var c = vault.ct[id];
+    if (!c || !c.ct) return;
+    chain = chain.then(function () {
+      return decryptJSON(vault.key, c.ct).then(function (plain) {
+        if (plain && typeof plain === 'object') vault.items[id] = plain;
+      });
+    });
+  });
+  return chain;
+}
+
+function finishUnlock() {
+  vault.locked = false;
+  ui.ready = true;
+  hideGate();
+  setChromeUnlocked(true);
+  deriveCollections();
+  renderAll();
+  persistLocal();
+}
+
+/* Second device: decrypt everything that came back from the gist, then adopt it as this device's vault. */
+function adoptRemoteSnapshot(key, source, pass, remember, cfg) {
+  vault.key = key;
+  vault.salt = source.salt;
+  vault.iter = source.iter;
+  vault.meta = { ts: Date.now(), ct: source.meta.ct };
+  vault.items = {};
+  vault.ct = {};
+  var chain = Promise.resolve();
+  var remoteItems = (source.doc && source.doc.items) || {};
+  Object.keys(remoteItems).forEach(function (id) {
+    var it = remoteItems[id];
+    if (!it || !it.ct) return;
+    var rts = Number(it.ts) || 0;
+    chain = chain.then(function () {
+      return decryptJSON(key, it.ct).then(function (plain) {
+        if (!plain || typeof plain !== 'object') return;
+        vault.ct[id] = { ct: String(it.ct), ts: rts };
+        vault.items[id] = plain;
+      });
+    });
+  });
+  return chain.then(function () {
+    saveSyncCfg(cfg);
+    vault.gistId = cfg.gistId;
+    vault.pass = remember ? pass : '';
+    vault.remember = !!remember;
+    finishUnlock();
+    scheduleSync(150);
+  });
+}
+
+function autoUnlock(pass) {
+  showGate('check');
+  if (dom.gateCheckText) dom.gateCheckText.textContent = '正在用这台设备记住的口令打开…';
+  var saltB;
+  try { saltB = fromB64(vault.salt); } catch (err) { saltB = null; }
+  if (!saltB) { clearRemembered(); showGate('unlock'); return; }
+  deriveKey(pass, saltB, vault.iter).then(function (key) {
+    return decryptJSON(key, vault.meta && vault.meta.ct).then(function (check) {
+      if (!check) throw new Error('bad-pass');
+      vault.key = key;
+      vault.pass = pass;
+      vault.remember = true;
+      return restoreFromLocalCache().then(function () { finishUnlock(); });
+    });
+  }).then(function () {
+    scheduleSync(150);
+  }).catch(function (err) {
+    console.error('[workbench] 自动解锁失败:', err);
+    clearRemembered();
+    dom.gatePass.value = '';
+    showGate('unlock');
+    showGateError(dom.gateError, '这台设备记住的口令打不开了，请重新输入一次');
+  });
+}
+
+function clearRemembered() {
+  vault.pass = '';
+  vault.remember = false;
+  vault.key = null;
+  persistLocal();
+}
+
+function gateStart() {
+  hideGateError(dom.gateError);
+  hideGateError(dom.gateError1);
+  hideGateError(dom.gateError2);
+  hideGateError(dom.gateError3);
+  pendingBackup = null;
+  if (dom.gateRetryBtn) dom.gateRetryBtn.hidden = true;
+
+  if (!cryptoAvailable()) {
+    showGate('offline');
+    if (dom.gateOfflineText) dom.gateOfflineText.textContent = '这个浏览器不支持加密功能。请换用新版 Chrome、Edge 或手机自带浏览器，并确认是用 https 链接打开的。';
+    return;
+  }
+  if (cacheDoc) {
+    if (cacheDoc.pass && cacheDoc.pass.length >= 8) { autoUnlock(cacheDoc.pass); return; }
+    showGate('unlock');
+    return;
+  }
+  showGate('welcome');
+}
+
+function onCreate() {
+  hideGateError(dom.gateError1);
+  var p1 = String(dom.gatePass1.value || '');
+  var p2 = String(dom.gatePass2.value || '');
+  var token = String(dom.gateToken1.value || '').replace(/\s+/g, '');
+  if (p1.length < 8) { showGateError(dom.gateError1, '口令至少 8 位，好记但别人猜不到'); return; }
+  if (p1 !== p2) { showGateError(dom.gateError1, '两次输入的口令不一样，再检查一下'); return; }
+  if (!token) { showGateError(dom.gateError1, '还需要填 GitHub 令牌：点上面「点这里生成」，只勾 gist，有效期选 No expiration，把生成的字符贴过来'); return; }
+  if (dom.gateCreateBtn && dom.gateCreateBtn.disabled) return;
+  var remember = !!(dom.gateRemember1 && dom.gateRemember1.checked);
+  setBusy(dom.gateCreateBtn, true, '正在建立加密保险箱…');
+  var saltBytes = randomBytes(16);
+  var salt = toB64(saltBytes);
+  var iter = ITERATIONS;
+  var now = Date.now();
+  deriveKey(p1, saltBytes, iter).then(function (key) {
+    return encryptJSON(key, { v: 1, app: 'workbench', createdAt: now }).then(function (checkCt) {
+      var doc = normalizeDoc({ salt: salt, iter: iter, check: checkCt, items: {} });
+      return createGist(token, doc).then(function (gistId) {
+        dom.gatePass1.value = '';
+        dom.gatePass2.value = '';
+        dom.gateToken1.value = '';
+        saveSyncCfg({ gistId: gistId, token: token });
+        activateVault({ key: key, salt: salt, iter: iter, pass: p1, remember: remember,
+          meta: { ts: now, ct: checkCt }, items: {}, ctMap: {} });
+        toast('工作台已建好，里面只有你看得懂');
+        openPairDialog();
+      });
+    });
+  }).catch(function (err) {
+    console.error('[workbench] 创建工作台失败:', err);
+    showGateError(dom.gateError1, '创建失败：' + ghErrorText(err, '请稍后再试一次'));
+  }).then(function () {
+    setBusy(dom.gateCreateBtn, false, '创建我的加密工作台');
+  });
+}
+
+function activateVault(opts) {
+  vault.key = opts.key;
+  vault.salt = opts.salt;
+  vault.iter = opts.iter;
+  vault.pass = opts.remember ? opts.pass : '';
+  vault.remember = !!opts.remember;
+  vault.gistId = syncCfg && syncCfg.gistId ? syncCfg.gistId : '';
+  vault.meta = opts.meta;
+  vault.items = opts.items || {};
+  vault.ct = opts.ctMap || {};
+  vault.locked = true;
+  finishUnlock();
+  scheduleSync(200);
+}
+
+function onUnlock() {
+  hideGateError(dom.gateError);
+  var pass = String(dom.gatePass.value || '');
+  if (!pass) { showGateError(dom.gateError, '先输入口令'); return; }
+  if (dom.gateUnlockBtn && dom.gateUnlockBtn.disabled) return;
+  var remember = !!(dom.gateRemember && dom.gateRemember.checked);
+  var saltB;
+  try { saltB = fromB64(vault.salt); } catch (err) { saltB = null; }
+  if (!saltB) { showGateError(dom.gateError, '本地缓存损坏了，可以刷新页面重试，或用同步码重新连接'); return; }
+  setBusy(dom.gateUnlockBtn, true, '正在解锁…');
+  deriveKey(pass, saltB, vault.iter).then(function (key) {
+    return decryptJSON(key, vault.meta && vault.meta.ct).then(function (check) {
+      if (!check) throw new Error('bad-pass');
+      vault.key = key;
+      vault.pass = remember ? pass : '';
+      vault.remember = !!remember;
+      return restoreFromLocalCache().then(function () {
+        finishUnlock();
+        scheduleSync(150);
+      });
+    });
+  }).catch(function (err) {
+    console.error('[workbench] 解锁失败:', err);
+    if (String(err && err.message) === 'bad-pass') showGateError(dom.gateError, '口令不对，再试一次');
+    else showGateError(dom.gateError, '解锁出错，请再试一次');
+  }).then(function () {
+    setBusy(dom.gateUnlockBtn, false, '进入工作台');
+  });
+}
+
+function onConnect() {
+  hideGateError(dom.gateError2);
+  var cfg = decodeSyncCode(dom.gateSyncCode ? dom.gateSyncCode.value : '');
+  if (!cfg) { showGateError(dom.gateError2, '同步码看起来不完整，请从另一台设备的「设置 → 显示同步码」整段复制'); return; }
+  var pass = String(dom.gateConnectPass.value || '');
+  if (!pass) { showGateError(dom.gateError2, '输入你在另一台设备上设的口令'); return; }
+  if (dom.gateConnectSubmit && dom.gateConnectSubmit.disabled) return;
+  var remember = !!(dom.gateRemember2 && dom.gateRemember2.checked);
+  setBusy(dom.gateConnectSubmit, true, '正在找你的保险箱…');
+  fetchGistDoc(cfg.gistId, cfg.token).then(function (remote) {
+    var doc = remote.doc;
+    var saltBytes;
+    try { saltBytes = fromB64(doc.salt); } catch (err) { saltBytes = null; }
+    if (!saltBytes) {
+      var bad = new Error('bad-salt');
+      bad.code = 'format';
+      throw bad;
+    }
+    var iter = Number(doc.iter) || ITERATIONS;
+    return deriveKey(pass, saltBytes, iter).then(function (key) {
+      return decryptJSON(key, doc.check).then(function (check) {
+        if (!check) {
+          var e = new Error('bad-pass');
+          e.code = 'bad-pass';
+          throw e;
+        }
+        return adoptRemoteSnapshot(key, { salt: doc.salt, iter: iter, meta: { ct: doc.check }, doc: doc }, pass, remember, cfg).then(function () {
+          dom.gateSyncCode.value = '';
+          dom.gateConnectPass.value = '';
+          toast('已连接，手机和电脑看到的是同一份内容');
+        });
+      });
+    });
+  }).catch(function (err) {
+    console.error('[workbench] 连接工作台失败:', err);
+    if (err && err.code === 'bad-pass') showGateError(dom.gateError2, '口令不对，再试一次');
+    else showGateError(dom.gateError2, '连接失败：' + ghErrorText(err, '请稍后再试一次'));
+  }).then(function () {
+    setBusy(dom.gateConnectSubmit, false, '连接并进入');
+  });
+}
+
+function lockVault() {
+  if (vault.locked) return;
+  closeSheet();
+  closePairDialog();
+  vault.locked = true;
+  vault.key = null;
+  vault.pass = '';
+  vault.remember = false;
+  vault.items = {};
+  ui.ready = false;
+  deriveCollections();
+  persistLocal();
+  renderAll();
+  setChromeUnlocked(false);
+  dom.gatePass.value = '';
+  hideGateError(dom.gateError);
+  showGate('unlock');
+}
+
+/* ================= backup & restore ================= */
+
+function readTextFile(file) {
+  return new Promise(function (resolve, reject) {
+    var reader = new FileReader();
+    reader.onload = function () { resolve(String(reader.result || '')); };
+    reader.onerror = function () { reject(new Error('read-failed')); };
+    reader.readAsText(file);
+  });
+}
+
+function parseBackup(text) {
+  try {
+    var o = JSON.parse(text);
+    if (!o || o.format !== 'workbench-vault-backup' || !o.salt || !o.meta || !o.meta.ct || !Array.isArray(o.items)) return null;
+    return {
+      salt: String(o.salt),
+      iterations: Number(o.iterations) || ITERATIONS,
+      meta: { ts: Number(o.meta.ts) || 0, ct: String(o.meta.ct) },
+      items: o.items
+    };
+  } catch (err) {
+    return null;
+  }
+}
+
+function exportBackup() {
+  scheduleFlush().then(function () {
+    var list = [];
+    var ids = Object.keys(vault.ct);
+    for (var i = 0; i < ids.length; i++) {
+      var c = vault.ct[ids[i]];
+      if (!c || !c.ct) continue;
+      list.push({ id: ids[i], updatedAt: c.ts, ciphertext: c.ct });
+    }
+    var doc = {
+      format: 'workbench-vault-backup',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      salt: vault.salt,
+      iterations: vault.iter,
+      meta: vault.meta,
+      items: list
+    };
+    var blob = new Blob([JSON.stringify(doc)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var d = new Date();
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = '我的工作台-加密备份-' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+    toast('加密备份已导出，没有口令谁也打不开它');
+  });
+}
+
+function restoreIntoSameVault(bak) {
+  var items = bak.items || [];
+  var chain = Promise.resolve();
+  var restored = 0;
+  items.forEach(function (entry) {
+    var id = String((entry && entry.id) || '');
+    var ct = String((entry && entry.ciphertext) || '');
+    var ts = Number(entry && entry.updatedAt) || 0;
+    if (!id || !ct) return;
+    chain = chain.then(function () {
+      var local = vault.ct[id];
+      if (local && local.ts >= ts) return;
+      return decryptJSON(vault.key, ct).then(function (plain) {
+        if (!plain || typeof plain !== 'object') return;
+        vault.ct[id] = { ct: ct, ts: ts };
+        vault.items[id] = plain;
+        restored += 1;
+      });
+    });
+  });
+  return chain.then(function () {
+    deriveCollections();
+    renderAll();
+    scheduleFlush();
+    scheduleSync(200);
+    toast(restored ? ('已从备份恢复 ' + restored + ' 条内容') : '备份里没有比现在更新的内容');
+  });
+}
+
+function onSheetFile(e) {
+  var file = e.target.files && e.target.files[0];
+  if (dom.sheetFile) dom.sheetFile.value = '';
+  if (!file) return;
+  readTextFile(file).then(function (text) {
+    var bak = parseBackup(text);
+    if (!bak) { toast('这个文件不是工作台的加密备份', true); return; }
+    if (!vault.salt || bak.salt !== vault.salt) {
+      toast('这份备份来自另一套口令，请在还没设置过的新设备上用「用备份恢复」打开', true);
+      return;
+    }
+    return restoreIntoSameVault(bak);
+  }).catch(function (err) {
+    console.error('[workbench] 读取备份失败:', err);
+    toast('备份文件读不出来，请确认文件完整', true);
+  });
+}
+
+function onGateFile(e) {
+  var file = e.target.files && e.target.files[0];
+  if (dom.gateFile) dom.gateFile.value = '';
+  if (!file) return;
+  readTextFile(file).then(function (text) {
+    var bak = parseBackup(text);
+    if (!bak) { toast('这个文件不是工作台的加密备份', true); return; }
+    pendingBackup = bak;
+    if (dom.gateRestoreFile) dom.gateRestoreFile.textContent = '已选择：' + file.name + ' · ' + bak.items.length + ' 条记录';
+    dom.gateRestorePass.value = '';
+    hideGateError(dom.gateError3);
+    showGate('restore');
+  }).catch(function (err) {
+    console.error('[workbench] 读取备份失败:', err);
+    toast('备份文件读不出来，请确认文件完整', true);
+  });
+}
+
+function onGateRestore() {
+  hideGateError(dom.gateError3);
+  var pass = String(dom.gateRestorePass.value || '');
+  var token = String(dom.gateRestoreToken.value || '').replace(/\s+/g, '');
+  if (!pass) { showGateError(dom.gateError3, '输入这份备份的口令'); return; }
+  if (!pendingBackup) { showGate('welcome'); return; }
+  if (!token) { showGateError(dom.gateError3, '还需要填 GitHub 令牌，备份会存进你的私密 Gist'); return; }
+  if (dom.gateRestoreBtn && dom.gateRestoreBtn.disabled) return;
+  var bak = pendingBackup;
+  var remember = !!(dom.gateRemember3 && dom.gateRemember3.checked);
+  var saltBytes;
+  try { saltBytes = fromB64(bak.salt); } catch (err) { saltBytes = null; }
+  if (!saltBytes) { showGateError(dom.gateError3, '这份备份文件不完整'); return; }
+  setBusy(dom.gateRestoreBtn, true, '正在用备份恢复…');
+  deriveKey(pass, saltBytes, bak.iterations).then(function (key) {
+    return decryptJSON(key, bak.meta.ct).then(function (check) {
+      if (!check) throw new Error('bad-pass');
+      var items = {};
+      var ctMap = {};
+      var chain = Promise.resolve();
+      bak.items.forEach(function (entry) {
+        var id = String((entry && entry.id) || '');
+        var ct = String((entry && entry.ciphertext) || '');
+        var ts = Number(entry && entry.updatedAt) || 0;
+        if (!id || !ct) return;
+        chain = chain.then(function () {
+          return decryptJSON(key, ct).then(function (plain) {
+            if (!plain || typeof plain !== 'object') return;
+            items[id] = plain;
+            ctMap[id] = { ct: ct, ts: ts };
+          });
+        });
+      });
+      return chain.then(function () {
+        var doc = normalizeDoc({ salt: bak.salt, iter: bak.iterations, check: bak.meta.ct, items: ctMap });
+        return createGist(token, doc).then(function (gistId) {
+          dom.gateRestorePass.value = '';
+          dom.gateRestoreToken.value = '';
+          pendingBackup = null;
+          saveSyncCfg({ gistId: gistId, token: token });
+          activateVault({
+            key: key, salt: bak.salt, iter: bak.iterations, pass: pass, remember: remember,
+            meta: { ts: Number(bak.meta.ts) || Date.now(), ct: bak.meta.ct },
+            items: items, ctMap: ctMap
+          });
+          toast('已用备份恢复 ' + Object.keys(items).length + ' 条内容');
+        });
+      });
+    });
+  }).catch(function (err) {
+    console.error('[workbench] 用备份恢复失败:', err);
+    if (String(err && err.message) === 'bad-pass') showGateError(dom.gateError3, '口令不对，打不开这份备份');
+    else showGateError(dom.gateError3, '恢复失败：' + ghErrorText(err, '请稍后再试一次'));
+  }).then(function () {
+    setBusy(dom.gateRestoreBtn, false, '用备份恢复');
+  });
+}
+
+/* ================= pairing code dialog ================= */
+
+function openPairDialog() {
+  if (!syncCfg) { toast('还没有同步码，先建好或连接一次工作台', true); return; }
+  if (dom.pairCode) dom.pairCode.value = encodeSyncCode(syncCfg);
+  if (dom.pairCopyBtn) dom.pairCopyBtn.textContent = '复制同步码';
+  if (dom.pairMask) dom.pairMask.hidden = false;
+}
+
+function closePairDialog() {
+  if (dom.pairMask) dom.pairMask.hidden = true;
+}
+
+function copyPairCode() {
+  var code = dom.pairCode ? dom.pairCode.value : '';
+  if (!code) return;
+  var markCopied = function () {
+    if (dom.pairCopyBtn) dom.pairCopyBtn.textContent = '已复制';
+    toast('同步码已复制');
+    window.setTimeout(function () { if (dom.pairCopyBtn) dom.pairCopyBtn.textContent = '复制同步码'; }, 1800);
+  };
+  var fallback = function () {
+    try {
+      dom.pairCode.focus();
+      dom.pairCode.select();
+      dom.pairCode.setSelectionRange(0, code.length);
+      if (document.execCommand('copy')) markCopied();
+      else toast('请长按文字全选后复制', true);
+    } catch (err) { toast('请长按文字全选后复制', true); }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(code).then(markCopied, fallback);
+  } else {
+    fallback();
+  }
+}
+
+/* ================= settings sheet ================= */
+
+function updateSheetState() {
+  if (!dom.sheetState) return;
+  var parts = [];
+  if (vault.locked) {
+    parts.push('已锁定');
+  } else {
+    parts.push('待办 ' + state.tasks.length + ' 项 · 习惯 ' + state.habits.length + ' 个 · 笔记 ' + state.notes.length + ' 条');
+    if (!canSync()) parts.push('还没有连接同步');
+    else if (syncState.active > 0) parts.push('正在同步…');
+    else if (syncState.error) parts.push('上次同步失败，内容已存在本机');
+    else if (syncState.lastOk) parts.push('上次同步 ' + pad2(syncState.lastOk.getHours()) + ':' + pad2(syncState.lastOk.getMinutes()));
+    else parts.push('还未同步');
+    parts.push(vault.remember ? '本机已记住口令' : '本机未保存口令');
+  }
+  dom.sheetState.textContent = parts.join(' · ');
+}
+
+function openSheet() {
+  if (vault.locked) return;
+  updateSheetState();
+  if (dom.sheetTokenBox) dom.sheetTokenBox.hidden = true;
+  if (dom.sheetTokenInput) dom.sheetTokenInput.value = '';
+  if (dom.sheetMask) dom.sheetMask.hidden = false;
+}
+
+function closeSheet() {
+  if (dom.sheetMask) dom.sheetMask.hidden = true;
+}
+
+function onTokenSave() {
+  if (!syncCfg) { toast('还没有同步配置', true); return; }
+  var token = String(dom.sheetTokenInput.value || '').replace(/\s+/g, '');
+  if (!token) { toast('先把新的令牌粘贴进来'); return; }
+  if (dom.sheetTokenSave && dom.sheetTokenSave.disabled) return;
+  setBusy(dom.sheetTokenSave, true, '正在验证令牌…');
+  fetchGistDoc(syncCfg.gistId, token).then(function () {
+    saveSyncCfg({ gistId: syncCfg.gistId, token: token });
+    if (dom.sheetTokenInput) dom.sheetTokenInput.value = '';
+    if (dom.sheetTokenBox) dom.sheetTokenBox.hidden = true;
+    toast('令牌已更新');
+    requestSync();
+  }).catch(function (err) {
+    console.error('[workbench] 更新令牌失败:', err);
+    toast(ghErrorText(err, '令牌验证失败'), true);
+  }).then(function () {
+    setBusy(dom.sheetTokenSave, false, '保存并重新同步');
+  });
+}
+
+/* ================= chrome wiring & init ================= */
+
+function bindChrome() {
+  if (dom.lockBtn) dom.lockBtn.addEventListener('click', function () { lockVault(); });
+  if (dom.menuBtn) dom.menuBtn.addEventListener('click', function () { openSheet(); });
+  if (dom.syncLine) {
+    dom.syncLine.addEventListener('click', function () {
+      if (vault.locked) { toast('先输入口令解锁'); return; }
+      if (!canSync()) { toast('还没有连接同步，内容只存在本机', true); return; }
+      requestSync();
+    });
+  }
+  if (dom.sheetClose) dom.sheetClose.addEventListener('click', closeSheet);
+  if (dom.sheetMask) {
+    dom.sheetMask.addEventListener('click', function (e) {
+      if (e.target === dom.sheetMask) closeSheet();
+    });
+  }
+  if (dom.sheetSyncBtn) {
+    dom.sheetSyncBtn.addEventListener('click', function () {
+      if (vault.locked) return;
+      requestSync();
+      toast('正在同步…');
+    });
+  }
+  if (dom.sheetPairBtn) dom.sheetPairBtn.addEventListener('click', function () { closeSheet(); openPairDialog(); });
+  if (dom.sheetExportBtn) dom.sheetExportBtn.addEventListener('click', function () { if (!vault.locked) exportBackup(); });
+  if (dom.sheetImportBtn) dom.sheetImportBtn.addEventListener('click', function () { if (dom.sheetFile) dom.sheetFile.click(); });
+  if (dom.sheetLockBtn) dom.sheetLockBtn.addEventListener('click', function () { lockVault(); toast('已锁定，需要口令才能再打开'); });
+  if (dom.sheetFile) dom.sheetFile.addEventListener('change', onSheetFile);
+  if (dom.sheetTokenToggle) dom.sheetTokenToggle.addEventListener('click', function () {
+    if (!dom.sheetTokenBox) return;
+    dom.sheetTokenBox.hidden = !dom.sheetTokenBox.hidden;
+    if (!dom.sheetTokenBox.hidden && dom.sheetTokenInput) dom.sheetTokenInput.focus();
+  });
+  if (dom.sheetTokenSave) dom.sheetTokenSave.addEventListener('click', onTokenSave);
+
+  if (dom.gateNewBtn) dom.gateNewBtn.addEventListener('click', function () { hideGateError(dom.gateError1); showGate('create'); });
+  if (dom.gateConnectBtn) dom.gateConnectBtn.addEventListener('click', function () { hideGateError(dom.gateError2); showGate('connect'); });
+  if (dom.gateCreateBack) dom.gateCreateBack.addEventListener('click', function () { showGate('welcome'); });
+  if (dom.gateConnectBack) dom.gateConnectBack.addEventListener('click', function () { showGate('welcome'); });
+  if (dom.gateCreateBtn) dom.gateCreateBtn.addEventListener('click', onCreate);
+  if (dom.gateUnlockBtn) dom.gateUnlockBtn.addEventListener('click', onUnlock);
+  if (dom.gateConnectSubmit) dom.gateConnectSubmit.addEventListener('click', onConnect);
+  if (dom.gateRestoreBtn) dom.gateRestoreBtn.addEventListener('click', onGateRestore);
+  if (dom.gateRestoreCancel) dom.gateRestoreCancel.addEventListener('click', function () {
+    pendingBackup = null;
+    hideGateError(dom.gateError3);
+    showGate('welcome');
+  });
+  if (dom.gateRestoreLink) dom.gateRestoreLink.addEventListener('click', function () { if (dom.gateFile) dom.gateFile.click(); });
+  if (dom.gateFile) dom.gateFile.addEventListener('change', onGateFile);
+  if (dom.gateRetryBtn) dom.gateRetryBtn.addEventListener('click', function () { gateStart(); });
+
+  if (dom.pairClose) dom.pairClose.addEventListener('click', closePairDialog);
+  if (dom.pairMask) {
+    dom.pairMask.addEventListener('click', function (e) {
+      if (e.target === dom.pairMask) closePairDialog();
+    });
+  }
+  if (dom.pairCopyBtn) dom.pairCopyBtn.addEventListener('click', copyPairCode);
+
+  function onEnter(input, action) {
+    if (!input) return;
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); action(); }
+    });
+  }
+  onEnter(dom.gatePass1, onCreate);
+  onEnter(dom.gatePass2, onCreate);
+  onEnter(dom.gatePass, onUnlock);
+  onEnter(dom.gateConnectPass, onConnect);
+  onEnter(dom.gateRestorePass, onGateRestore);
+  onEnter(dom.gateRestoreToken, onGateRestore);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' && e.keyCode !== 27) return;
+    if (dom.pairMask && !dom.pairMask.hidden) { closePairDialog(); return; }
+    if (dom.sheetMask && !dom.sheetMask.hidden) closeSheet();
+  });
+}
+
+function cacheDom() {
+  var ids = ['appRoot', 'clock', 'todayLabel', 'greeting', 'statTasksNum', 'statHabitsNum', 'statNotesNum',
+    'syncLine', 'syncText', 'tabs', 'grid', 'tabNumTasks', 'tabNumHabits', 'tabNumNotes',
+    'taskForm', 'taskInput', 'taskPriority', 'taskAddBtn', 'taskCount', 'taskList',
+    'habitForm', 'habitInput', 'habitAddBtn', 'habitCount', 'habitList',
+    'noteForm', 'noteInput', 'noteTag', 'noteSaveBtn', 'noteCount', 'noteList',
+    'installTip', 'installTipClose', 'toast', 'lockBtn', 'menuBtn',
+    'gate', 'gateCheck', 'gateCheckText', 'gateWelcome', 'gateNewBtn', 'gateConnectBtn', 'gateRestoreLink', 'gateFile',
+    'gateCreate', 'gatePass1', 'gatePass2', 'gateRemember1', 'gateToken1', 'gateError1', 'gateCreateBtn', 'gateCreateBack',
+    'gateConnect', 'gateSyncCode', 'gateConnectPass', 'gateRemember2', 'gateError2', 'gateConnectSubmit', 'gateConnectBack',
+    'gateUnlock', 'gatePass', 'gateRemember', 'gateError', 'gateUnlockBtn', 'gateHint',
+    'gateRestore', 'gateRestoreFile', 'gateRestorePass', 'gateRestoreToken', 'gateRemember3', 'gateError3', 'gateRestoreBtn', 'gateRestoreCancel',
+    'gateOffline', 'gateOfflineText', 'gateRetryBtn',
+    'pairMask', 'pairCode', 'pairCopyBtn', 'pairClose',
+    'sheetMask', 'sheetClose', 'sheetState', 'sheetSyncBtn', 'sheetPairBtn', 'sheetExportBtn', 'sheetImportBtn', 'sheetLockBtn', 'sheetFile',
+    'sheetTokenToggle', 'sheetTokenBox', 'sheetTokenInput', 'sheetTokenSave'];
+  for (var i = 0; i < ids.length; i++) dom[ids[i]] = $(ids[i]);
+}
+
+function init() {
+  cacheDom();
+  updateClock();
+  window.setInterval(updateClock, 1000);
+  restoreTextDrafts();
+  bindForms();
+  bindTabs();
+  setupTip();
+  bindChrome();
+
+  syncCfg = loadSyncCfg();
+  loadCache();
+  deriveCollections();
+  ui.ready = false;
+  setChromeUnlocked(false);
+  renderAll();
+
+  bindLiveSync();
+  gateStart();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+})();
+</script>
+</body>
+</html>
