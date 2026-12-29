@@ -950,6 +950,13 @@ html[data-theme="dark"] {
 }
 .wx-clear:hover { border-color: var(--ink); color: var(--ink); }
 .wx-clear.is-armed { background: var(--wx-urgent-bg); color: var(--wx-urgent-ink); border-color: var(--wx-urgent-line); }
+.wx-pause {
+  height: 36px; padding: 0 14px; margin-left: 6px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: transparent; color: var(--ink-2); font-size: 12.5px; font-weight: 600;
+}
+.wx-pause:hover { border-color: var(--ink); color: var(--ink); }
+.wx-pause.is-paused { background: var(--black); border-color: var(--black); color: var(--on-black); }
 
 .wx-list { display: flex; flex-direction: column; gap: 10px; }
 .wx-card {
@@ -1150,6 +1157,7 @@ html[data-theme="dark"] {
   .wx-tab { height: 34px; padding: 0 12px; font-size: 12.5px; }
   .wx-refresh { height: 34px; padding: 0 12px; }
   .wx-clear { height: 34px; padding: 0 12px; margin-left: 4px; }
+  .wx-pause { height: 34px; padding: 0 12px; margin-left: 4px; }
   .wx-card { flex-wrap: wrap; row-gap: 8px; padding: 12px 14px 10px; border-radius: 18px; }
   .wx-head { max-width: 62%; }
   .wx-text { flex-basis: 100%; order: 5; font-size: 14.5px; white-space: normal; overflow: visible; text-overflow: clip; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
@@ -2046,6 +2054,7 @@ html[data-theme="dark"] .gate-error { background: rgba(255, 138, 128, 0.12); }
           <button type="button" class="wx-tab" role="tab" data-wx-tab="noise">噪音 <b id="wxCountNoise">0</b></button>
           <button type="button" class="wx-refresh" id="wxRefresh" aria-label="刷新微信消息" title="刷新">刷新</button>
           <button type="button" class="wx-clear" id="wxClearAll" aria-label="一键清空全部微信消息" title="把列表里所有消息都忽略掉（只从列表去掉并扣掉挂件数字，云端保留 7 天）">一键全清</button>
+          <button type="button" class="wx-pause" id="wxPause" aria-label="暂停或恢复微信同步" title="下班时点它：隐藏桌面挂件、暂停接收微信消息；上班再点一下恢复">下班暂停</button>
         </div>
         <div class="wx-list" id="wxList" aria-live="polite"></div>
       </section>
@@ -3329,6 +3338,8 @@ var wx = {
   tab: 'all',
   local: { seen: 0, ignored: {}, done: {} },
   marksSynced: false,
+  paused: false,
+  pausedLoaded: false,
   seq: 0
 };
 
@@ -3611,18 +3622,33 @@ function wxToExcerpt(it) {
 }
 
 /* 忽略标记写到云端（wechat.marks.json，只有消息 id）：电脑端采集读到后会把这后缀从挂件数字里扣掉，换设备打开也是忽略状态 */
+function renderWxPause() {
+  if (!dom.wxPause) return;
+  dom.wxPause.textContent = wx.paused ? '恢复同步' : '下班暂停';
+  dom.wxPause.classList.toggle('is-paused', !!wx.paused);
+  dom.wxPause.setAttribute('aria-pressed', wx.paused ? 'true' : 'false');
+}
+
+/* 下班暂停：把 ignored + paused 一起写到云端的 wechat.marks.json，电脑端 1~3 秒内读到并执行 */
 function syncWxMarks() {
   if (!canSync() || vault.locked) return Promise.resolve();
   var gid = encodeURIComponent(syncCfg.gistId);
   return ghRequest('GET', '/gists/' + gid, undefined, syncCfg.token).then(function (data) {
     var f = data && data.files ? data.files[WX_MARKS_FILE] : null;
     var merged = {};
+    var remotePaused = false;
     if (f && f.content) {
       try {
         var o = JSON.parse(String(f.content));
         var list = o && o.ignored ? (Object.prototype.toString.call(o.ignored) === '[object Array]' ? o.ignored : Object.keys(o.ignored)) : [];
         for (var i = 0; i < list.length; i++) merged[String(list[i])] = 1;
+        remotePaused = !!(o && o.paused);
       } catch (err) { /* 坏文件当作没有 */ }
+    }
+    if (!wx.pausedLoaded) {
+      wx.paused = remotePaused;
+      wx.pausedLoaded = true;
+      renderWxPause();
     }
     var before = 0;
     for (var id in wx.local.ignored) {
@@ -3639,9 +3665,22 @@ function syncWxMarks() {
       renderWxBadge();
     }
     var body = { files: {} };
-    body.files[WX_MARKS_FILE] = { content: JSON.stringify({ format: 'workbench-wx-marks', v: 1, ignored: Object.keys(merged), updatedAt: Date.now() }) };
+    body.files[WX_MARKS_FILE] = { content: JSON.stringify({ format: 'workbench-wx-marks', v: 1, ignored: Object.keys(merged), paused: !!wx.paused, updatedAt: Date.now() }) };
     return ghRequest('PATCH', '/gists/' + gid, body, syncCfg.token);
   }).catch(function () { /* 网络不好不影响本地隐藏，下次忽略/刷新会再写 */ });
+}
+
+function toggleWxPause() {
+  if (!ui.ready) { toast('先解锁工作台'); return; }
+  wx.paused = !wx.paused;
+  wx.pausedLoaded = true;
+  renderWxPause();
+  if (wx.paused) {
+    toast('已暂停同步：桌面挂件会隐藏，微信消息也不收了');
+  } else {
+    toast('已恢复同步：挂件会回来，继续接收新消息');
+  }
+  syncWxMarks();
 }
 
 function wxIgnore(it) {
@@ -3736,6 +3775,7 @@ function wxEmptyCard(title, lines) {
 
 function renderWx() {
   if (!dom.wxList) return;
+  renderWxPause();
 
   var items = ui.ready ? wxVisibleItems() : [];
   var counts = { urgent: 0, important: 0, normal: 0, noise: 0 };
@@ -4560,6 +4600,7 @@ function lockVault() {
   wx.loaded = false;
   wx.error = '';
   wx.marksSynced = false;
+  wx.pausedLoaded = false;
   wx.seq += 1;
   ui.ready = false;
   deriveCollections();
@@ -4973,6 +5014,9 @@ function bindModules() {
       }, 3500);
     });
   }
+  if (dom.wxPause) {
+    dom.wxPause.addEventListener('click', toggleWxPause);
+  }
   if (dom.wxRefresh) {
     dom.wxRefresh.addEventListener('click', function () {
       if (!ui.ready) { toast('先解锁工作台'); return; }
@@ -5085,7 +5129,7 @@ function cacheDom() {
     'moneyForm', 'moneyInput', 'moneySave', 'moneyList', 'moneyCount',
     'expenseForm', 'expenseAmount', 'expenseItem', 'expenseSave', 'expenseList', 'expenseSummary',
     'expenseToday', 'expenseMonth', 'expenseCount',
-    'wxTabs', 'wxList', 'wxStatus', 'wxRefresh', 'wxClearAll', 'wxDot',
+    'wxTabs', 'wxList', 'wxStatus', 'wxRefresh', 'wxClearAll', 'wxPause', 'wxDot',
     'wxCountAll', 'wxCountUrgent', 'wxCountImportant', 'wxCountNormal', 'wxCountNoise',
     'installTip', 'installTipClose', 'toast', 'avatarFile',
     'gate', 'gateCheck', 'gateCheckText', 'gateWelcome', 'gateNewBtn', 'gateConnectBtn', 'gateRestoreLink', 'gateFile',
