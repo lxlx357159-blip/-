@@ -953,6 +953,8 @@ html[data-theme="dark"] {
 .wx-card[data-level="urgent"] { --wx-bg: var(--wx-urgent-bg); --wx-ink: var(--wx-urgent-ink); --wx-bar: #d9453a; }
 .wx-card[data-level="important"] { --wx-bg: var(--wx-important-bg); --wx-ink: var(--wx-important-ink); --wx-bar: #e8a234; }
 .wx-card[data-level="normal"] { --wx-bg: var(--wx-normal-bg); --wx-ink: var(--wx-normal-ink); --wx-bar: #5fa8dc; }
+.wx-card[data-level="noise"] { --wx-bg: var(--wx-noise-bg); --wx-ink: var(--wx-noise-ink); --wx-bar: #93a99c; }
+.wx-card[data-level="noise"] .wx-text { color: var(--ink-2); }
 .wx-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--wx-bar); }
 .wx-card.is-done { opacity: 0.66; }
 
@@ -2033,7 +2035,7 @@ html[data-theme="dark"] .gate-error { background: rgba(255, 138, 128, 0.12); }
           <h1 class="page-title" id="wxTitle">微信消息</h1>
           <span class="sec-meta" id="wxStatus">解锁后显示</span>
         </div>
-        <p class="module-note">电脑微信收到的新消息，会由电脑端小工具自动分级、加密存进你自己的私密保险箱，只留 7 天。群里只留 @我 或带正事的那几句，广告和闲聊不留。点卡片上的按钮，可以把它变成待办或摘录。</p>
+        <p class="module-note">电脑微信收到的新消息，会由电脑端小工具自动分级、加密存进你自己的私密保险箱，只留 7 天。紧急、重要、普通、噪音四级都会留下来并弹到桌面提醒（群里只留 @我、@所有人 和带正事的，其余算噪音）。点卡片上的按钮，可以把它变成待办或摘录。</p>
         <div class="wx-tabs" id="wxTabs" role="tablist" aria-label="按轻重筛选">
           <button type="button" class="wx-tab is-active" role="tab" data-wx-tab="all">全部 <b id="wxCountAll">0</b></button>
           <button type="button" class="wx-tab" role="tab" data-wx-tab="urgent">紧急 <b id="wxCountUrgent">0</b></button>
@@ -3463,7 +3465,7 @@ function wxVisibleItems() {
   var out = [];
   for (var i = 0; i < wx.items.length; i++) {
     var it = wx.items[i];
-    if (!it || !it.level || it.level === 'noise') continue;
+    if (!it || !it.level) continue;
     if ((Number(it.ts) || 0) < cutoff) continue;
     if (wx.local.ignored[it.id]) continue;
     out.push(it);
@@ -3596,7 +3598,7 @@ function setWxTab(tab) {
 }
 
 function buildWxCard(it) {
-  var level = it.level === 'urgent' || it.level === 'important' ? it.level : 'normal';
+  var level = (it.level === 'urgent' || it.level === 'important' || it.level === 'noise') ? it.level : 'normal';
   var card = el('article', 'card wx-card');
   card.setAttribute('data-level', level);
   card.setAttribute('data-wx-id', String(it.id || ''));
@@ -3657,7 +3659,7 @@ function renderWx() {
   if (!dom.wxList) return;
 
   var items = ui.ready ? wxVisibleItems() : [];
-  var counts = { urgent: 0, important: 0, normal: 0 };
+  var counts = { urgent: 0, important: 0, normal: 0, noise: 0 };
   for (var i = 0; i < items.length; i++) {
     if (counts[items[i].level] !== undefined) counts[items[i].level] += 1;
   }
@@ -3665,7 +3667,7 @@ function renderWx() {
   if (dom.wxCountUrgent) dom.wxCountUrgent.textContent = String(counts.urgent);
   if (dom.wxCountImportant) dom.wxCountImportant.textContent = String(counts.important);
   if (dom.wxCountNormal) dom.wxCountNormal.textContent = String(counts.normal);
-  if (dom.wxCountNoise) dom.wxCountNoise.textContent = String(Number(wx.meta && wx.meta.noiseToday) || 0);
+  if (dom.wxCountNoise) dom.wxCountNoise.textContent = String(counts.noise);
 
   var tabs = dom.wxTabs ? dom.wxTabs.querySelectorAll('.wx-tab') : [];
   renderWxBadge();
@@ -3698,15 +3700,6 @@ function renderWx() {
     return;
   }
 
-  if (wx.tab === 'noise') {
-    var noiseToday = Number(wx.meta && wx.meta.noiseToday) || 0;
-    dom.wxList.appendChild(wxEmptyCard('噪音消息不保存', [
-      '群里的闲聊、广告、营销号和「好的 / 收到」这类，只在电脑端数一下，不写进云端。',
-      '今天已过滤 ' + noiseToday + ' 条噪音。'
-    ]));
-    return;
-  }
-
   var list = [];
   for (i = 0; i < items.length; i++) {
     if (wx.tab === 'all' || items[i].level === wx.tab) list.push(items[i]);
@@ -3723,6 +3716,8 @@ function renderWx() {
       dom.wxList.appendChild(box);
     } else if (wx.tab === 'all') {
       dom.wxList.appendChild(wxEmptyCard('暂时没有消息', ['电脑端微信收到新消息后，会自动分级放到这里；只保留最近 7 天。']));
+    } else if (wx.tab === 'noise') {
+      dom.wxList.appendChild(wxEmptyCard('暂时没有噪音消息', ['群里的闲聊、广告和「好的 / 收到」这类会归到这里，电脑上收到时也会弹一下提醒。']));
     } else {
       dom.wxList.appendChild(wxEmptyCard('暂时没有' + WX_LABEL[wx.tab] + '消息', ['换一个标签看看，或者等电脑端的新消息。']));
     }
