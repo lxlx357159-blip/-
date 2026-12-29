@@ -3309,6 +3309,7 @@ function renderExpenses() {
 /* ================= 微信消息（电脑端采集工具写进同一个私密 Gist 的第二个文件 wechat.enc.json） ================= */
 
 var WX_FILE = 'wechat.enc.json';
+var WX_MARKS_FILE = 'wechat.marks.json';  // 忽略/已处理标记（只有 id，不含正文），电脑端挂件计数按它扣
 var WX_CACHE_KEY = 'wb_pd_wx_v1';
 var WX_LOCAL_KEY = 'wb_pd_wx_local_v1';
 var WX_KEEP_DAYS = 7;
@@ -3324,6 +3325,7 @@ var wx = {
   error: '',
   tab: 'all',
   local: { seen: 0, ignored: {}, done: {} },
+  marksSynced: false,
   seq: 0
 };
 
@@ -3470,6 +3472,7 @@ function refreshWx() {
       if (changed) {
         wx.sig = sig;
         renderWx();
+        if (!wx.marksSynced) { wx.marksSynced = true; syncWxMarks(); }
       } else {
         renderWxBadge();
         if (dom.wxRefresh) {
@@ -3604,6 +3607,40 @@ function wxToExcerpt(it) {
   toast('已收入摘录');
 }
 
+/* 忽略标记写到云端（wechat.marks.json，只有消息 id）：电脑端采集读到后会把这后缀从挂件数字里扣掉，换设备打开也是忽略状态 */
+function syncWxMarks() {
+  if (!canSync() || vault.locked) return Promise.resolve();
+  var gid = encodeURIComponent(syncCfg.gistId);
+  return ghRequest('GET', '/gists/' + gid, undefined, syncCfg.token).then(function (data) {
+    var f = data && data.files ? data.files[WX_MARKS_FILE] : null;
+    var merged = {};
+    if (f && f.content) {
+      try {
+        var o = JSON.parse(String(f.content));
+        var list = o && o.ignored ? (Object.prototype.toString.call(o.ignored) === '[object Array]' ? o.ignored : Object.keys(o.ignored)) : [];
+        for (var i = 0; i < list.length; i++) merged[String(list[i])] = 1;
+      } catch (err) { /* 坏文件当作没有 */ }
+    }
+    var before = 0;
+    for (var id in wx.local.ignored) {
+      if (!Object.prototype.hasOwnProperty.call(wx.local.ignored, id)) continue;
+      before += 1;
+      if (wx.local.ignored[id]) merged[id] = 1;
+    }
+    var after = 0;
+    for (var k in merged) { if (Object.prototype.hasOwnProperty.call(merged, k)) after += 1; }
+    if (wx.local.ignored && before !== after) {
+      wx.local.ignored = merged;
+      saveWxLocal();
+      renderWx();
+      renderWxBadge();
+    }
+    var body = { files: {} };
+    body.files[WX_MARKS_FILE] = { content: JSON.stringify({ format: 'workbench-wx-marks', v: 1, ignored: Object.keys(merged), updatedAt: Date.now() }) };
+    return ghRequest('PATCH', '/gists/' + gid, body, syncCfg.token);
+  }).catch(function () { /* 网络不好不影响本地隐藏，下次忽略/刷新会再写 */ });
+}
+
 function wxIgnore(it) {
   if (!it) return;
   wx.local.ignored[it.id] = 1;
@@ -3611,6 +3648,7 @@ function wxIgnore(it) {
   renderWx();
   renderWxBadge();
   toast('已忽略，不再显示');
+  syncWxMarks();
 }
 
 function setWxTab(tab) {
@@ -4506,6 +4544,7 @@ function lockVault() {
   wx.cipher = null;
   wx.loaded = false;
   wx.error = '';
+  wx.marksSynced = false;
   wx.seq += 1;
   ui.ready = false;
   deriveCollections();
