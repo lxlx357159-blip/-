@@ -3386,6 +3386,13 @@ function decryptWxDoc(doc) {
   });
 }
 
+function wxSig(items, meta) {
+  var parts = [];
+  for (var i = 0; i < items.length; i++) parts.push(items[i].id + ':' + items[i].level + ':' + (items[i].ts || 0));
+  parts.sort();
+  return parts.join('|') + '#' + ((meta && meta.updatedAt) || '') + '#' + ((meta && meta.noiseDay) || '');
+}
+
 function fetchWxDoc() {
   return ghRequest('GET', '/gists/' + encodeURIComponent(syncCfg.gistId), undefined, syncCfg.token).then(function (data) {
     var file = data && data.files ? data.files[WX_FILE] : null;
@@ -3427,9 +3434,17 @@ function refreshWx() {
     return Promise.resolve();
   }
   var seq = ++wx.seq;
+  var soft = wx.loaded && !wx.error;
   wx.loading = true;
   wx.error = '';
-  renderWx();
+  if (soft) {
+    if (dom.wxRefresh) {
+      dom.wxRefresh.classList.add('is-busy');
+      dom.wxRefresh.disabled = true;
+    }
+  } else {
+    renderWx();
+  }
   return fetchWxDoc().then(function (doc) {
     if (seq !== wx.seq) return null;
     if (doc && doc.salt && String(doc.salt) !== String(vault.salt)) {
@@ -3447,10 +3462,21 @@ function refreshWx() {
       if (seq !== wx.seq) return;
       wx.loading = false;
       wx.error = '';
+      var sig = wxSig(out.items, out.meta);
+      var changed = !wx.loaded || sig !== wx.sig;
       wx.items = out.items;
       wx.meta = out.meta || {};
       wx.loaded = true;
-      renderWx();
+      if (changed) {
+        wx.sig = sig;
+        renderWx();
+      } else {
+        renderWxBadge();
+        if (dom.wxRefresh) {
+          dom.wxRefresh.classList.remove('is-busy');
+          dom.wxRefresh.disabled = false;
+        }
+      }
     });
   }).catch(function (err) {
     if (seq !== wx.seq) return;
@@ -4153,18 +4179,22 @@ function requestSync() {
 
 function bindLiveSync() {
   document.addEventListener('visibilitychange', function () {
-    if (!document.hidden) requestSync();
+    if (!document.hidden) { requestSync(); refreshWx(); }
   });
   window.addEventListener('online', function () { requestSync(); });
+  window.addEventListener('focus', function () { refreshWx(); });
   window.addEventListener('pageshow', function (e) {
     if (e && e.persisted) requestSync();
   });
   window.setInterval(function () {
     if (!document.hidden && !vault.locked && canSync()) {
       requestSync();
-      refreshWx();
     }
   }, 45000);
+  // 微信消息：页面开着时每 5 秒看一眼云端有没有新消息，有新内容才重绘列表
+  window.setInterval(function () {
+    if (!document.hidden && !vault.locked && canSync()) refreshWx();
+  }, 5000);
 }
 
 /* ================= lock gate ================= */
