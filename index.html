@@ -393,6 +393,14 @@ body[data-side="closed"] .side { display: none; }
   transition: background 0.15s ease, color 0.15s ease;
 }
 .nav-item svg { flex: none; color: var(--muted); transition: color 0.15s ease; }
+.nav-dot {
+  margin-left: auto; flex: none;
+  min-width: 19px; height: 19px; padding: 0 5px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 99px;
+  background: #d9453a; color: #fff;
+  font-family: var(--mono); font-size: 11px; font-weight: 700; line-height: 1;
+}
 .nav-item:hover { background: var(--soft); color: var(--ink); }
 .nav-item.is-active { background: var(--soft); color: var(--ink); font-weight: 700; }
 .nav-item.is-active svg { color: var(--ink); }
@@ -500,7 +508,8 @@ body[data-side="closed"] .side { display: none; }
 .view[data-view="excerpts"] .page-title,
 .view[data-view="books"] .page-title,
 .view[data-view="money"] .page-title,
-.view[data-view="expenses"] .page-title { font-size: clamp(28px, 3.2vw, 38px); margin: 4px 0 0; }
+.view[data-view="expenses"] .page-title,
+.view[data-view="wechat"] .page-title { font-size: clamp(28px, 3.2vw, 38px); margin: 4px 0 0; }
 .page-head-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 6px 0 16px; }
 .page-head-row .sec-meta { padding-bottom: 7px; }
 .module-note { margin: -6px 2px 14px; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
@@ -885,6 +894,109 @@ html[data-theme="dark"] .quote-card .kicker { color: rgba(18, 18, 17, 0.55); }
 .news-btns .round-btn.armed { width: auto; padding: 0 10px; border-color: var(--danger); color: var(--danger); font-size: 12px; font-weight: 700; border-radius: 99px; }
 .news-empty { grid-column: 1 / -1; }
 
+/* ================= wechat messages (微信消息) ================= */
+
+:root {
+  --wx-urgent-bg: #fbe4e2;
+  --wx-urgent-ink: #9b2a20;
+  --wx-urgent-line: #eec3bf;
+  --wx-important-bg: #fdeccd;
+  --wx-important-ink: #85560f;
+  --wx-important-line: #ebd2a3;
+  --wx-normal-bg: #e2effb;
+  --wx-normal-ink: #17527f;
+  --wx-normal-line: #c3d9ee;
+  --wx-noise-bg: var(--soft);
+  --wx-noise-ink: var(--ink-2);
+}
+html[data-theme="dark"] {
+  --wx-urgent-bg: rgba(217, 69, 58, 0.24);
+  --wx-urgent-ink: #ffb3aa;
+  --wx-urgent-line: rgba(255, 140, 130, 0.38);
+  --wx-important-bg: rgba(255, 193, 94, 0.2);
+  --wx-important-ink: #ffd18f;
+  --wx-important-line: rgba(255, 193, 94, 0.36);
+  --wx-normal-bg: rgba(126, 200, 255, 0.16);
+  --wx-normal-ink: #a9d8ff;
+  --wx-normal-line: rgba(126, 200, 255, 0.3);
+  --wx-noise-bg: var(--soft);
+  --wx-noise-ink: var(--ink-2);
+}
+
+.wx-tabs { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
+.wx-tab {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 36px; padding: 0 14px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--paper); color: var(--ink-2);
+  font-size: 13px; font-weight: 600;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.wx-tab b { font-family: var(--mono); font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.wx-tab:hover { border-color: var(--ink); color: var(--ink); }
+.wx-tab.is-active { background: var(--black); border-color: var(--black); color: var(--on-black); }
+.wx-tab.is-active b { color: inherit; opacity: 0.88; }
+.wx-refresh {
+  margin-left: auto; height: 36px; padding: 0 14px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: transparent; color: var(--ink-2); font-size: 12.5px; font-weight: 600;
+}
+.wx-refresh:hover { border-color: var(--ink); color: var(--ink); }
+.wx-refresh.is-busy { opacity: 0.55; }
+
+.wx-list { display: flex; flex-direction: column; gap: 12px; }
+.wx-card {
+  --wx-bg: var(--soft); --wx-ink: var(--ink-2); --wx-bar: var(--line-2);
+  position: relative; overflow: hidden;
+  padding: 18px 20px 16px 24px;
+}
+.wx-card[data-level="urgent"] { --wx-bg: var(--wx-urgent-bg); --wx-ink: var(--wx-urgent-ink); --wx-bar: #d9453a; }
+.wx-card[data-level="important"] { --wx-bg: var(--wx-important-bg); --wx-ink: var(--wx-important-ink); --wx-bar: #e8a234; }
+.wx-card[data-level="normal"] { --wx-bg: var(--wx-normal-bg); --wx-ink: var(--wx-normal-ink); --wx-bar: #5fa8dc; }
+.wx-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--wx-bar); }
+.wx-card.is-done { opacity: 0.66; }
+
+.wx-head { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin: 0 0 10px; }
+.wx-level {
+  display: inline-flex; align-items: center; gap: 5px;
+  height: 25px; padding: 0 10px; border-radius: 8px;
+  background: var(--wx-bg); color: var(--wx-ink);
+  font-size: 12px; font-weight: 800; letter-spacing: 0.04em; white-space: nowrap;
+}
+.wx-level::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.wx-from {
+  min-width: 0; max-width: 60%;
+  font-size: 13px; font-weight: 600; color: var(--ink-2);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.wx-kind { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.wx-time { margin-left: auto; font-family: var(--mono); font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+
+.wx-text { margin: 0 0 10px; font-size: 15px; line-height: 1.72; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+.wx-media {
+  margin: 0 0 10px; padding: 9px 12px;
+  border: 1px dashed var(--line-2); border-radius: 12px;
+  background: var(--paper-2); color: var(--ink-2);
+  font-size: 13px; line-height: 1.65;
+}
+.wx-media b { color: var(--ink); font-weight: 700; }
+.wx-action {
+  display: flex; align-items: baseline; gap: 8px;
+  margin: 0 0 12px; padding: 9px 12px;
+  border-radius: 12px; background: var(--wx-bg); color: var(--wx-ink);
+  font-size: 13.5px; line-height: 1.6; word-break: break-word;
+}
+.wx-action b { flex: none; font-weight: 800; font-size: 12.5px; letter-spacing: 0.03em; }
+.wx-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.wx-foot .pill { height: 34px; padding: 0 15px; font-size: 12.5px; }
+.wx-foot .pill.is-on { background: var(--soft); color: var(--muted); box-shadow: none; }
+.wx-foot-note { margin-left: auto; font-size: 12px; color: var(--muted); }
+
+.wx-empty { padding: 34px 22px; text-align: center; }
+.wx-empty b { display: block; margin-bottom: 6px; font-size: 15px; color: var(--ink); }
+.wx-empty span { display: block; font-size: 13px; line-height: 1.75; color: var(--muted); }
+.wx-empty .wx-steps { display: inline-block; margin-top: 10px; text-align: left; font-size: 12.5px; color: var(--ink-2); line-height: 1.9; }
+
 /* ================= install tip ================= */
 
 .install-tip {
@@ -966,7 +1078,8 @@ html[data-theme="dark"] .quote-card .kicker { color: rgba(18, 18, 17, 0.55); }
   .view[data-view="excerpts"] .page-title,
   .view[data-view="books"] .page-title,
   .view[data-view="money"] .page-title,
-  .view[data-view="expenses"] .page-title { font-size: 28px; }
+  .view[data-view="expenses"] .page-title,
+  .view[data-view="wechat"] .page-title { font-size: 28px; }
   .module-note { margin: -2px 2px 12px; }
   .page-sub { font-size: 13.5px; }
 
@@ -1030,6 +1143,13 @@ html[data-theme="dark"] .quote-card .kicker { color: rgba(18, 18, 17, 0.55); }
 
   .news-tools { margin-top: 16px; gap: 10px; }
   .news-grid { grid-template-columns: 1fr; }
+  .wx-tabs { gap: 6px; margin-bottom: 12px; }
+  .wx-tab { height: 34px; padding: 0 12px; font-size: 12.5px; }
+  .wx-refresh { height: 34px; padding: 0 12px; }
+  .wx-card { padding: 15px 14px 14px 19px; }
+  .wx-text { font-size: 14.5px; }
+  .wx-from { max-width: 52%; }
+  .wx-foot .pill { height: 36px; padding: 0 14px; }
   .install-tip { display: flex; left: 12px; right: 12px; bottom: 12px; transform: none; max-width: none; padding: 10px 10px 10px 14px; font-size: 12.5px; border-radius: 14px; }
   .toast { bottom: 86px; }
 }
@@ -1045,6 +1165,171 @@ html[data-theme="dark"] .quote-card .kicker { color: rgba(18, 18, 17, 0.55); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ================= 低压变频器（学习页） ================= */
+
+.inv-view .page-title { font-size: clamp(28px, 3.2vw, 38px); margin: 4px 0 0; }
+.inv-lead { max-width: 760px; margin: 0 0 18px; }
+.inv-view code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--soft);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.inv-flow-card { padding: 20px 22px 18px; }
+.inv-flow { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; }
+.inv-step {
+  flex: 1 1 128px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 12px 11px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper-2);
+}
+.inv-step-no {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.inv-step b { font-size: 14.5px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+.inv-step span:last-child { font-size: 12px; color: var(--ink-2); line-height: 1.5; }
+.inv-arrow { align-self: center; color: var(--faint); font-size: 15px; line-height: 1; }
+.inv-note { margin: 14px 2px 0; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
+.inv-note b { color: var(--ink-2); }
+
+.inv-h2 { margin: 28px 2px 12px; font-size: 19px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); }
+
+.inv-series { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.inv-series-card { display: flex; flex-direction: column; gap: 10px; padding: 20px 18px; }
+.inv-series-card .chip { align-self: flex-start; }
+.inv-name { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; color: var(--ink); }
+.inv-name small { margin-left: 4px; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.inv-say { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.6; }
+.inv-dl { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.inv-dl div { display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 8px; align-items: start; }
+.inv-dl dt { font-size: 12px; color: var(--muted); padding-top: 1px; }
+.inv-dl dd { margin: 0; font-size: 12.8px; line-height: 1.65; color: var(--ink); }
+.inv-fit { margin: auto 0 0; padding-top: 10px; border-top: 1px dashed var(--line-2); font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
+.inv-fit span {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: var(--black);
+  color: var(--on-black);
+  font-size: 11px;
+  font-weight: 600;
+  vertical-align: 1px;
+}
+.inv-memo { margin: 12px 2px 0; font-size: 13px; color: var(--muted); }
+.inv-memo b { color: var(--ink); }
+
+.inv-code-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.inv-code-card { padding: 20px 20px 18px; }
+.inv-code {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.inv-decode { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.inv-decode li { position: relative; padding-left: 14px; font-size: 12.8px; line-height: 1.65; color: var(--ink-2); }
+.inv-decode li::before { content: ""; position: absolute; left: 0; top: 9px; width: 6px; height: 1px; background: var(--faint); }
+.inv-decode b { color: var(--ink); }
+
+.inv-terms { display: flex; flex-direction: column; gap: 8px; }
+.inv-term { padding: 0; border-radius: 16px; overflow: hidden; }
+.inv-term summary {
+  list-style: none;
+  cursor: pointer;
+  position: relative;
+  padding: 14px 46px 14px 20px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.45;
+}
+.inv-term summary::-webkit-details-marker { display: none; }
+.inv-term summary:hover { background: var(--paper-2); }
+.inv-term summary::after {
+  content: "+";
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--mono);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.inv-term[open] summary::after { content: "−"; }
+.inv-term > p { margin: 0; padding: 0 20px 16px; font-size: 13.2px; line-height: 1.8; color: var(--ink-2); }
+
+.inv-safety { padding: 8px 24px 14px; border-color: var(--line-2); }
+.inv-safety ol { margin: 0; padding: 0; list-style: none; counter-reset: invsafe; }
+.inv-safety li {
+  counter-increment: invsafe;
+  position: relative;
+  padding: 11px 0 11px 34px;
+  border-bottom: 1px dashed var(--line);
+  font-size: 13.2px;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+.inv-safety li:last-child { border-bottom: 0; }
+.inv-safety li::before {
+  content: counter(invsafe, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 11px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+.inv-safety b { color: var(--ink); }
+
+.inv-quick { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.inv-quick li {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.inv-quick b { color: var(--ink); }
+.inv-source { margin: 16px 2px 0; font-size: 12px; line-height: 1.7; color: var(--muted); }
+
+@media (max-width: 859px) {
+  .inv-series { grid-template-columns: 1fr; }
+  .inv-code-grid { grid-template-columns: 1fr; }
+  .inv-lead { font-size: 14px; }
+}
+
+@media (max-width: 640px) {
+  .inv-arrow { display: none; }
+  .inv-step { flex: 1 1 118px; }
+  .inv-flow-card { padding: 16px; }
+  .inv-term summary { padding-left: 16px; padding-right: 40px; font-size: 14px; }
+  .inv-term summary::after { right: 16px; }
+  .inv-term > p { padding-left: 16px; padding-right: 16px; }
+  .inv-safety { padding-left: 16px; padding-right: 16px; }
 }
 
 /* ================= lock gate, settings sheet, pairing dialog ================= */
@@ -1324,6 +1609,10 @@ html[data-theme="dark"] .gate-error { background: rgba(255, 138, 128, 0.12); }
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.2 2.6 2.6 5-5.4"/></svg>
           <span>lx</span>
         </button>
+        <button type="button" class="nav-item" data-view="inverter">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 6 13h5l-1 8 7-10h-5l1-8z"/></svg>
+          <span>低压变频器</span>
+        </button>
         <button type="button" class="nav-item" data-view="calendar">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>
           <span>日历</span>
@@ -1352,6 +1641,11 @@ html[data-theme="dark"] .gate-error { background: rgba(255, 138, 128, 0.12); }
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 18.5h17M7 18.5a5 5 0 0 1 10 0"/><path d="M12 5.5v2.6M5.2 8.8l1.7 1.7M18.8 8.8l-1.7 1.7"/><path d="M8.5 21.5h7"/></svg>
           <span>日出</span>
         </button>
+        <button type="button" class="nav-item" data-view="wechat">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 5.5h14.8a1.6 1.6 0 0 1 1.6 1.6v7.6a1.6 1.6 0 0 1-1.6 1.6h-7.1l-4.1 3.1v-3.1H4.6A1.6 1.6 0 0 1 3 14.7V7.1a1.6 1.6 0 0 1 1.6-1.6z"/><path d="M8 9.5h8M8 12.6h5"/></svg>
+          <span>微信消息</span>
+          <span class="nav-dot" id="wxDot" hidden></span>
+        </button>
       </nav>
       <div class="side-foot">
         <button type="button" id="syncLine" class="sync-line" title="点击立即同步">
@@ -1362,7 +1656,7 @@ html[data-theme="dark"] .gate-error { background: rgba(255, 138, 128, 0.12); }
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 0 0-2-1.2L14.2 3h-4.4l-.4 2.6a7 7 0 0 0-2 1.2l-2.3-.9-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 2 1.2l.4 2.6h4.4l.4-2.6a7 7 0 0 0 2-1.2l2.3.9 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg>
           <span>设置 · 同步 · 备份</span>
         </button>
-        <p class="side-ver">版本 1.6.0</p>
+        <p class="side-ver">版本 1.7.0</p>
       </div>
     </aside>
     <div class="drawer-mask" id="drawerMask" aria-hidden="true"></div>
@@ -1457,6 +1751,160 @@ html[data-theme="dark"] .gate-error { background: rgba(255, 138, 128, 0.12); }
             <button type="submit" class="pill pill-black" id="expenseSave">记下</button>
           </form>
         </section>
+      </section>
+
+      <!-- ============ 低压变频器（学习页） ============ -->
+      <section class="view inv-view" data-view="inverter" hidden aria-labelledby="invTitle">
+        <div class="page-head-row">
+          <h1 class="page-title" id="invTitle">低压变频器</h1>
+          <span class="sec-meta">睿能 RV21 · RV32 · RV8000</span>
+        </div>
+        <p class="page-sub inv-lead">一句话记住：<b>变频器就是给电机装的“油门 + 变速箱”</b>。电网给的是固定 380V / 50Hz，经过变频器变成 0.5–400Hz 可调频率的交流电，电机转速就跟着变。这页把三份睿能样本读薄，按“是什么 → 认型号 → 懂术语 → 保安全”看。</p>
+
+        <div class="card inv-flow-card" aria-label="变频器主回路三步">
+          <div class="inv-flow">
+            <div class="inv-step"><span class="inv-step-no">输入</span><b>三相 380V</b><span>50Hz 固定</span></div>
+            <span class="inv-arrow" aria-hidden="true">→</span>
+            <div class="inv-step"><span class="inv-step-no">01 整流</span><b>AC 变 DC</b><span>把交流整成直流</span></div>
+            <span class="inv-arrow" aria-hidden="true">→</span>
+            <div class="inv-step"><span class="inv-step-no">02 直流母线</span><b>储能稳压</b><span>大电容“蓄水池”</span></div>
+            <span class="inv-arrow" aria-hidden="true">→</span>
+            <div class="inv-step"><span class="inv-step-no">03 逆变</span><b>IGBT 调频</b><span>DC 变可调频 AC</span></div>
+            <span class="inv-arrow" aria-hidden="true">→</span>
+            <div class="inv-step"><span class="inv-step-no">输出</span><b>电机</b><span>0.5–400Hz 调速</span></div>
+          </div>
+          <p class="inv-note"><b>为什么叫“低压”？</b>这里指 380V / 400V 这一级（样本里三相记作 T3：380–480V；RV21 还有单相 220V 的 S2）。6kV / 10kV 的 RV1000 属于高压变频器，不在本页范围。</p>
+        </div>
+
+        <h2 class="inv-h2">三兄弟：先认型号，再看参数</h2>
+        <div class="inv-series">
+          <article class="card inv-series-card">
+            <p class="chip">入门 · 小功率</p>
+            <h3 class="inv-name">RV21 <small>精智型</small></h3>
+            <p class="inv-say">小而全：紧凑、皮实、价格友好。</p>
+            <dl class="inv-dl">
+              <div><dt>电源</dt><dd>单相 220V（S2）/ 三相 380–480V（T3）</dd></div>
+              <div><dt>功率</dt><dd>0.4–2.2kW（单相）；0.4–11kW 重载（三相，轻载到 15kW）</dd></div>
+              <div><dt>过载</dt><dd>150% / 60s，200% / 2s</dd></div>
+              <div><dt>本领</dt><dd>面板可外引；随机载波降噪；三防漆；独立风道；瞬停不停；抱闸</dd></div>
+            </dl>
+            <p class="inv-fit"><span>适合</span>小设备、单机配套：包装、纺织、物流、木工、风机水泵</p>
+          </article>
+          <article class="card inv-series-card">
+            <p class="chip">主力 · 通用</p>
+            <h3 class="inv-name">RV32 <small>高性能双显</small></h3>
+            <p class="inv-say">大而强：功率最宽，面板和通信最友好。</p>
+            <dl class="inv-dl">
+              <div><dt>电源</dt><dd>三相 380–480V</dd></div>
+              <div><dt>功率</dt><dd>G 重载 0.75–800kW；P 轻载 1.5–355kW</dd></div>
+              <div><dt>过载</dt><dd>150% / 60s，200% / 2s</dd></div>
+              <div><dt>本领</dt><dd>双行大面板；15kW 以上 RJ45 + 端子；标配 C3 滤波器；E 机型可带永磁同步电机；多电机负载平衡</dd></div>
+            </dl>
+            <p class="inv-fit"><span>适合</span>物料搬运、包装、纺织、起重、风机、金属与木材加工</p>
+          </article>
+          <article class="card inv-series-card">
+            <p class="chip">工程 · 系统级</p>
+            <h3 class="inv-name">RV8000 <small>工程型</small></h3>
+            <p class="inv-say">工程 + 安全：控制柜里的“系统级”选手。</p>
+            <dl class="inv-dl">
+              <div><dt>电源</dt><dd>三相 380–480V ±5%</dd></div>
+              <div><dt>功率</dt><dd>0.4–500kW（同一型号分标准 / 重载两档）</dd></div>
+              <div><dt>过载</dt><dd>标准 120% / 60s、160% / 2s；重载 150% / 60s、200% / 2s</dd></div>
+              <div><dt>本领</dt><dd>双 CPU；STO 安全力矩中断（SIL2，≥15kW）；共直流母线；下垂控制；飞车启动；制动单元 B / 底座 F / 电抗器 L 选件</dd></div>
+            </dl>
+            <p class="inv-fit"><span>适合</span>恒压供水、暖通、污水、电厂辅机、水泥与隧道风机</p>
+          </article>
+        </div>
+        <p class="inv-memo">记忆法：<b>RV21 小而全 · RV32 大而强 · RV8000 工程 + 安全</b>。</p>
+
+        <h2 class="inv-h2">读懂铭牌：两分钟学会看型号</h2>
+        <div class="inv-code-grid">
+          <div class="card inv-code-card">
+            <p class="inv-code">RV32-T3-11G/15P</p>
+            <ul class="inv-decode">
+              <li><code>RV32</code> 系列：高性能双显</li>
+              <li><code>T3</code> 三相 380V 级（<code>S2</code> = 单相 220V 级）</li>
+              <li><code>11</code> 11kW（<code>0R7</code> = 0.75kW，<b>R 就是小数点</b>）</li>
+              <li><code>G / 15P</code> 重载 11kW / 轻载 15kW；只写 <code>G</code> 就是单一重载额定</li>
+            </ul>
+          </div>
+          <div class="card inv-code-card">
+            <p class="inv-code">RV8000-3T0860G</p>
+            <ul class="inv-decode">
+              <li><code>3T</code> 三相 380V 级；<code>0860</code> 额定 860A（小数点用 <b>A</b>：<code>02A6</code> = 2.6A）</li>
+              <li><code>G</code> 重载应用（空 = 标准应用）</li>
+              <li>尾缀：<code>B</code> 内置制动单元 · <code>L</code> 内置直流电抗器 · <code>F</code> 带底座 · <code>C</code> 中文 LCD 面板</li>
+              <li>电机：空 = 异步 · <code>S</code> 永磁同步 · <code>R</code> 开关磁阻</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2 class="inv-h2">样本里的术语，翻成人话</h2>
+        <div class="inv-terms">
+          <details class="card inv-term" open>
+            <summary>G 型 / P 型：同一台机器，两个额定</summary>
+            <p><b>G（重载 / 恒转矩）</b>：像上坡拉车，低速也要大劲儿——输送机、搅拌、提升机、压缩机。<b>P（轻载 / 风机水泵）</b>：像吹风抽水，转速一降，转矩按平方掉，所以能多带大一档电机。例：<code>0R7G/1R5P</code> = 重载带 0.75kW，轻载带 1.5kW。RV8000 不写 G/P，分“标准应用 / 重载应用”两列，道理一样。</p>
+          </details>
+          <details class="card inv-term">
+            <summary>150% / 60s、200% / 2s：短时能扛多少</summary>
+            <p>1.5 倍额定电流扛 60 秒、2 倍扛 2 秒，用来扛启动冲击和短时重载，不是长期允许值。RV8000 标准应用 120% / 60s、160% / 2s；重载应用 150% / 60s、200% / 2s。</p>
+          </details>
+          <details class="card inv-term">
+            <summary>四种控制方式：V/F、平方 V/F、无 PG 矢量、节能</summary>
+            <p><b>恒转矩 V/F</b>：电压跟着频率按比例变，最简单皮实；<b>二次方 V/F</b>：风机水泵专用，低速更省电；<b>无速度传感器矢量（SVC）</b>：靠参数辨识与磁链 / 速度估算，不用编码器也能做到低频有劲、动态好；<b>节能模式</b>：轻载自动减励磁。RV32 的 E 机型还能带永磁同步电机。</p>
+          </details>
+          <details class="card inv-term">
+            <summary>开关频率（载波）1.5–12kHz：噪音和发热的平衡</summary>
+            <p>载波高：电机安静、波形好，但发热和干扰大；载波低：凉快但声音尖。三款都能在温度升高时自动降载波、温度恢复再升回去，这是保护不是故障。RV21 的“随机载波”把谐波摊到更宽频段，电机声音更柔和。</p>
+          </details>
+          <details class="card inv-term">
+            <summary>瞬停不停（抗晃电）与飞车启动</summary>
+            <p>电网闪断或骤降时，让电机减速、把负载的惯性能量回馈到直流母线“撑住”电压，电网恢复后继续运行——风机、离心机等大惯量负载最有效。RV8000 的<b>飞车启动</b>：电机还在自由旋转时直接再起动，先识别转速和方向，避免冲击。</p>
+          </details>
+          <details class="card inv-term">
+            <summary>抱闸控制：起动先建转矩，停机先抱闸</summary>
+            <p>起重、提升机、绞盘必看：开闸前先预励磁建立足够转矩，防“溜钩”；停机前先抱闸再撤转矩，保证停稳。</p>
+          </details>
+          <details class="card inv-term">
+            <summary>STO 安全力矩中断（RV8000，SIL2，≥15kW）</summary>
+            <p>安全输入一断，立刻封锁 IGBT 脉冲，电机自由滑行、不再输出转矩。好处：急停不必切主电源，接触器等易损件省了，恢复生产快。注意：STO 只防意外启动 / 输出转矩，<b>不能代替机械抱闸</b>，端子只能接急停 / 安全门等安全回路。</p>
+          </details>
+          <details class="card inv-term">
+            <summary>共直流母线与下垂控制（RV8000）</summary>
+            <p><b>共直流母线</b>：多台变频器母线并一起，一台刹车的回馈能量给另一台加速用，内部循环，样本称最高约 30% 节能。<b>下垂控制</b>：多电机拖同一负载时，按“负载大 → 频率略降”的特性自动分配负载，避免某台出力过多。</p>
+          </details>
+          <details class="card inv-term">
+            <summary>制动单元（B）、制动电阻与电抗器</summary>
+            <p>减速或下放重物时电机变成发电机，能量回灌会让母线过压，<b>制动单元</b>把能量引到<b>制动电阻</b>上变成热量消耗掉。RV8000：3T0092B 及以下标配内置，3T0115–3T0260 可选配内置，3T0305 以上选配外置。<b>电抗器</b>：输入电抗器（ACL）抗浪涌、降谐波；直流电抗器提功率因数、降能耗（RV8000 可选内置 L）；输出电抗器（OCL）保护长电缆和电机绝缘。</p>
+          </details>
+          <details class="card inv-term">
+            <summary>IP20、-10~40℃、1000m：现场边界</summary>
+            <p>IP20 只防手指 / 异物，<b>不防水</b>，柜内安装；40℃、海拔 1000m、95% 不凝露是标称上限，超了要降容；机柜别堵进风口。RV32 标配内置 C3 滤波器，RV21 可选 EMC 滤波器（C2 级）。</p>
+          </details>
+        </div>
+
+        <h2 class="inv-h2">在低压车间，先保安全</h2>
+        <div class="card inv-safety">
+          <ol>
+            <li><b>断电不等于没电。</b>变频器大电容上还有 300–500V 以上直流电：等放电，并用万用表 / 验电确认母线电压降到安全值再碰端子。</li>
+            <li><b>PB 端子绝不能短接</b>（接制动电阻用）；<b>P0 与 + 之间的短接片</b>装直流电抗器时才拆，不装时不能拆。</li>
+            <li><b>STO 不是普通端子</b>：只能接安全回路，不能短接作废。</li>
+            <li><b>改参数前先备份</b>（面板支持参数拷贝）；电机铭牌参数、额定电流、载波、加减速时间不能乱改。</li>
+            <li><b>带电不插拔</b>面板 / 通信线 / 端子；通信线用屏蔽双绞线、按说明单端接地，模拟线与动力线分开走。</li>
+            <li><b>首次上电先点动 / 低频试转</b>，确认转向再联轴；提升、起重设备先确认抱闸动作可靠。</li>
+            <li><b>报故障先记面板代码</b>（过流、过压、过热、缺相、欠压、过载），再查负载、电网、风道、接线，别盲目重启。</li>
+          </ol>
+        </div>
+
+        <h2 class="inv-h2">一页速记</h2>
+        <ul class="inv-quick">
+          <li><b>变频器</b> = 整流 + 直流母线 + 逆变：50Hz 固定 → 0.5–400Hz 可调</li>
+          <li><b>RV21</b> 小、巧、省：单相 0.4–2.2kW / 三相 0.4–11kW（重载）</li>
+          <li><b>RV32</b> 主力：0.75–800kW，双行面板、C3 滤波器、E 机型带同步机</li>
+          <li><b>RV8000</b> 工程：0.4–500kW，双 CPU、STO、共母线、下垂、飞车启动</li>
+          <li><b>读型号</b>：RV32-T3-11G/15P 与 RV8000-3T0860G</li>
+        </ul>
+        <p class="inv-source">依据《RV21精智型变频器.pdf》（V1.0）、《睿能_RV32高性能双显变频器样本.pdf》（V1.1）、《睿能_RV8000变频器样本.pdf》（V2025.09）整理；数值为厂家标称，实际以最新样本、铭牌与说明书为准。</p>
       </section>
 
       <!-- ============ 日历 ============ -->
@@ -1577,6 +2025,24 @@ html[data-theme="dark"] .gate-error { background: rgba(255, 138, 128, 0.12); }
           </div>
         </div>
         <div class="expense-list" id="expenseList" aria-live="polite"></div>
+      </section>
+
+      <!-- ============ 微信消息（电脑端采集 · 单独加密文件） ============ -->
+      <section class="view" data-view="wechat" hidden aria-labelledby="wxTitle">
+        <div class="page-head-row">
+          <h1 class="page-title" id="wxTitle">微信消息</h1>
+          <span class="sec-meta" id="wxStatus">解锁后显示</span>
+        </div>
+        <p class="module-note">电脑微信收到的新消息，会由电脑端小工具自动分级、加密存进你自己的私密保险箱，只留 7 天。群里只留 @我 或带正事的那几句，广告和闲聊不留。点卡片上的按钮，可以把它变成待办或摘录。</p>
+        <div class="wx-tabs" id="wxTabs" role="tablist" aria-label="按轻重筛选">
+          <button type="button" class="wx-tab is-active" role="tab" data-wx-tab="all">全部 <b id="wxCountAll">0</b></button>
+          <button type="button" class="wx-tab" role="tab" data-wx-tab="urgent">紧急 <b id="wxCountUrgent">0</b></button>
+          <button type="button" class="wx-tab" role="tab" data-wx-tab="important">重要 <b id="wxCountImportant">0</b></button>
+          <button type="button" class="wx-tab" role="tab" data-wx-tab="normal">普通 <b id="wxCountNormal">0</b></button>
+          <button type="button" class="wx-tab" role="tab" data-wx-tab="noise">噪音 <b id="wxCountNoise">0</b></button>
+          <button type="button" class="wx-refresh" id="wxRefresh" aria-label="刷新微信消息" title="刷新">刷新</button>
+        </div>
+        <div class="wx-list" id="wxList" aria-live="polite"></div>
       </section>
 
     </main>
@@ -1807,7 +2273,7 @@ var TIP_KEY = 'wb_pd_desk_tip_hidden';
 
 var ITERATIONS = 210000;
 
-var VIEWS = ['home', 'calendar', 'review', 'links', 'excerpts', 'books', 'money', 'expenses'];
+var VIEWS = ['home', 'inverter', 'calendar', 'review', 'links', 'excerpts', 'books', 'money', 'expenses', 'wechat'];
 var QUOTES = [
   '宝剑锋从磨砺出，梅花香自苦寒来。',
   '不积跬步，无以至千里；不积小流，无以成江海。',
@@ -2838,6 +3304,436 @@ function renderExpenses() {
   dom.expenseList.appendChild(frag);
 }
 
+/* ================= 微信消息（电脑端采集工具写进同一个私密 Gist 的第二个文件 wechat.enc.json） ================= */
+
+var WX_FILE = 'wechat.enc.json';
+var WX_CACHE_KEY = 'wb_pd_wx_v1';
+var WX_LOCAL_KEY = 'wb_pd_wx_local_v1';
+var WX_KEEP_DAYS = 7;
+var WX_TABS = ['all', 'urgent', 'important', 'normal', 'noise'];
+var WX_LABEL = { urgent: '紧急', important: '重要', normal: '普通', noise: '噪音' };
+
+var wx = {
+  items: [],
+  meta: {},
+  cipher: null,
+  loaded: false,
+  loading: false,
+  error: '',
+  tab: 'all',
+  local: { seen: 0, ignored: {}, done: {} },
+  seq: 0
+};
+
+function loadWxLocal() {
+  var out = { seen: 0, ignored: {}, done: {} };
+  try {
+    var raw = window.localStorage.getItem(WX_LOCAL_KEY);
+    if (raw) {
+      var o = JSON.parse(raw);
+      if (o && typeof o === 'object') {
+        out.seen = Number(o.seen) || 0;
+        if (o.ignored && typeof o.ignored === 'object') out.ignored = o.ignored;
+        if (o.done && typeof o.done === 'object') out.done = o.done;
+      }
+    }
+  } catch (err) { /* storage unavailable */ }
+  wx.local = out;
+}
+
+function saveWxLocal() {
+  try { window.localStorage.setItem(WX_LOCAL_KEY, JSON.stringify(wx.local)); } catch (err) { /* ignore */ }
+}
+
+function loadWxCache() {
+  try {
+    var raw = window.localStorage.getItem(WX_CACHE_KEY);
+    if (!raw) return null;
+    var doc = JSON.parse(raw);
+    if (!doc || doc.format !== 'workbench-wechat' || doc.v !== 1 || !doc.items || typeof doc.items !== 'object') return null;
+    return doc;
+  } catch (err) { return null; }
+}
+
+function persistWxCache(doc) {
+  try {
+    if (doc) window.localStorage.setItem(WX_CACHE_KEY, JSON.stringify({ format: doc.format, v: doc.v, salt: doc.salt || '', updatedAt: doc.updatedAt || 0, meta: doc.meta || {}, items: doc.items }));
+  } catch (err) { /* storage full or unavailable */ }
+}
+
+function decryptWxDoc(doc) {
+  var items = [];
+  var src = (doc && doc.items) || {};
+  var ids = Object.keys(src);
+  var chain = Promise.resolve();
+  ids.forEach(function (id) {
+    var c = src[id];
+    if (!c || !c.ct) return;
+    chain = chain.then(function () {
+      return decryptJSON(vault.key, c.ct).then(function (plain) {
+        if (plain && typeof plain === 'object') {
+          if (!plain.id) plain.id = id;
+          items.push(plain);
+        }
+      });
+    });
+  });
+  return chain.then(function () {
+    items.sort(function (a, b) { return (Number(b.ts) || 0) - (Number(a.ts) || 0); });
+    return { items: items, meta: (doc && doc.meta) || {} };
+  });
+}
+
+function fetchWxDoc() {
+  return ghRequest('GET', '/gists/' + encodeURIComponent(syncCfg.gistId), undefined, syncCfg.token).then(function (data) {
+    var file = data && data.files ? data.files[WX_FILE] : null;
+    if (!file) return null;
+    if (file.truncated && file.raw_url) return rawGet(file.raw_url, syncCfg.token);
+    return String(file.content || '');
+  }).then(function (content) {
+    if (content === null) return null;
+    var doc = null;
+    try { doc = JSON.parse(content); } catch (err) { doc = null; }
+    if (!doc || doc.format !== 'workbench-wechat' || doc.v !== 1 || !doc.items || typeof doc.items !== 'object') {
+      var e = new Error('bad-wx-doc');
+      e.code = 'format';
+      throw e;
+    }
+    return doc;
+  });
+}
+
+/* 把本机缓存里的密文解开（不联网也能先看上次的） */
+function primeWxFromCache() {
+  var doc = loadWxCache();
+  if (!doc) return Promise.resolve();
+  if (doc.salt && String(doc.salt) !== String(vault.salt)) return Promise.resolve();
+  wx.cipher = doc;
+  return decryptWxDoc(doc).then(function (out) {
+    wx.items = out.items;
+    wx.meta = out.meta || {};
+    wx.loaded = true;
+  });
+}
+
+function refreshWx() {
+  if (!ui.ready || vault.locked) return Promise.resolve();
+  if (!canSync()) {
+    wx.loading = false;
+    wx.error = 'no-sync';
+    renderWx();
+    return Promise.resolve();
+  }
+  var seq = ++wx.seq;
+  wx.loading = true;
+  wx.error = '';
+  renderWx();
+  return fetchWxDoc().then(function (doc) {
+    if (seq !== wx.seq) return null;
+    if (doc && doc.salt && String(doc.salt) !== String(vault.salt)) {
+      wx.loading = false;
+      wx.error = 'mismatch';
+      wx.cipher = null;
+      wx.items = [];
+      wx.meta = {};
+      renderWx();
+      return null;
+    }
+    wx.cipher = doc;
+    if (doc) persistWxCache(doc);
+    return decryptWxDoc(doc || { items: {}, meta: {} }).then(function (out) {
+      if (seq !== wx.seq) return;
+      wx.loading = false;
+      wx.error = '';
+      wx.items = out.items;
+      wx.meta = out.meta || {};
+      wx.loaded = true;
+      renderWx();
+    });
+  }).catch(function (err) {
+    if (seq !== wx.seq) return;
+    wx.loading = false;
+    wx.error = (err && err.code) || 'network';
+    renderWx();
+  });
+}
+
+function wxVisibleItems() {
+  var cutoff = Date.now() - WX_KEEP_DAYS * 86400000;
+  var out = [];
+  for (var i = 0; i < wx.items.length; i++) {
+    var it = wx.items[i];
+    if (!it || !it.level || it.level === 'noise') continue;
+    if ((Number(it.ts) || 0) < cutoff) continue;
+    if (wx.local.ignored[it.id]) continue;
+    out.push(it);
+  }
+  return out;
+}
+
+function wxUnseenCount() {
+  if (!ui.ready) return 0;
+  var items = wxVisibleItems();
+  var n = 0;
+  for (var i = 0; i < items.length; i++) {
+    var it = items[i];
+    if ((it.level === 'urgent' || it.level === 'important') && (Number(it.ts) || 0) > (wx.local.seen || 0)) n += 1;
+  }
+  return n;
+}
+
+function renderWxBadge() {
+  if (!dom.wxDot) return;
+  var n = wxUnseenCount();
+  dom.wxDot.hidden = n <= 0;
+  if (n > 0) dom.wxDot.textContent = n > 99 ? '99+' : String(n);
+}
+
+function markWxSeen() {
+  if (!ui.ready) return;
+  var items = wxVisibleItems();
+  var maxTs = wx.local.seen || 0;
+  for (var i = 0; i < items.length; i++) {
+    var ts = Number(items[i].ts) || 0;
+    if (ts > maxTs) maxTs = ts;
+  }
+  if (maxTs !== wx.local.seen) {
+    wx.local.seen = maxTs;
+    saveWxLocal();
+  }
+  renderWxBadge();
+}
+
+function fmtWxTime(ts) {
+  var d = new Date(Number(ts) || 0);
+  if (isNaN(d.getTime())) return '';
+  var hm = pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  var today = todayKey();
+  var key = toLocalKey(d);
+  if (key === today) return '今天 ' + hm;
+  if (key === addDaysKey(today, -1)) return '昨天 ' + hm;
+  if (d.getFullYear() === new Date().getFullYear()) return (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + hm;
+  return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + hm;
+}
+
+function fmtWxUpdated(ts) {
+  var d = new Date(Number(ts) || 0);
+  if (isNaN(d.getTime()) || !ts) return '';
+  var hm = pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  var key = toLocalKey(d);
+  var today = todayKey();
+  if (key === today) return '更新于 ' + hm;
+  if (key === addDaysKey(today, -1)) return '昨天 ' + hm + ' 更新';
+  return (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + hm + ' 更新';
+}
+
+function wxKindText(it) {
+  if (it.chatType === 'group') return '群聊';
+  if (it.chatType === 'official') return '公众号';
+  if (it.chatType === 'private') return '私聊';
+  return '';
+}
+
+function wxFromText(it) {
+  var chat = String(it.chat || '').replace(/^\s+|\s+$/g, '');
+  var sender = String(it.sender || '').replace(/^\s+|\s+$/g, '');
+  if (it.chatType === 'group' && sender && chat && sender !== chat) return chat + ' · ' + sender;
+  return chat || sender || '未知来源';
+}
+
+function wxSourceOf(it) {
+  var chat = String(it.chat || '').replace(/^\s+|\s+$/g, '');
+  var sender = String(it.sender || '').replace(/^\s+|\s+$/g, '');
+  var who = (it.chatType === 'group' && sender && chat && sender !== chat) ? (chat + '·' + sender) : (chat || sender || '');
+  return ('微信' + (who ? '·' + who : '')).slice(0, 80);
+}
+
+function wxToTask(it) {
+  if (vault.locked || !it) return;
+  if (wx.local.done[it.id] === 'task') { toast('这条已经转成待办了'); return; }
+  var raw = String(it.action || it.text || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+  if (!raw) raw = '处理微信消息';
+  var task = makeTask(raw.slice(0, 120), todayKey());
+  wx.local.done[it.id] = 'task';
+  saveWxLocal();
+  bulkWrite([task]);
+  toast('已加到今天的待办，可在日历里看到');
+}
+
+function wxToExcerpt(it) {
+  if (vault.locked || !it) return;
+  if (wx.local.done[it.id] === 'excerpt') { toast('这条已经存进摘录了'); return; }
+  var text = String(it.text || '').replace(/^\s+|\s+$/g, '');
+  if (!text) { toast('这条没有文字可以摘录', true); return; }
+  var now = Date.now();
+  var ex = {
+    id: newId('x'), kind: 'excerpt', text: text.slice(0, 1000),
+    source: wxSourceOf(it), createdAt: now, updatedAt: now
+  };
+  wx.local.done[it.id] = 'excerpt';
+  saveWxLocal();
+  bulkWrite([ex]);
+  toast('已收入摘录');
+}
+
+function wxIgnore(it) {
+  if (!it) return;
+  wx.local.ignored[it.id] = 1;
+  saveWxLocal();
+  renderWx();
+  renderWxBadge();
+  toast('已忽略，不再显示');
+}
+
+function setWxTab(tab) {
+  if (WX_TABS.indexOf(tab) === -1) tab = 'all';
+  wx.tab = tab;
+  if (ui.view === 'wechat') {
+    try { window.history.replaceState(null, '', '#/wechat/' + tab); } catch (err) { /* ignore */ }
+  }
+  renderWx();
+  if (tab !== 'noise') markWxSeen();
+}
+
+function buildWxCard(it) {
+  var level = it.level === 'urgent' || it.level === 'important' ? it.level : 'normal';
+  var card = el('article', 'card wx-card');
+  card.setAttribute('data-level', level);
+  card.setAttribute('data-wx-id', String(it.id || ''));
+  var done = wx.local.done[it.id];
+  if (done) card.classList.add('is-done');
+
+  var head = el('header', 'wx-head');
+  head.appendChild(el('span', 'wx-level', WX_LABEL[level]));
+  head.appendChild(el('span', 'wx-from', wxFromText(it)));
+  var kt = wxKindText(it);
+  if (kt) head.appendChild(el('span', 'wx-kind', kt));
+  head.appendChild(el('span', 'wx-time', fmtWxTime(it.ts)));
+  card.appendChild(head);
+
+  card.appendChild(el('p', 'wx-text', String(it.text || '')));
+
+  var media = String(it.media || '').replace(/^\s+|\s+$/g, '');
+  if (media) {
+    var m = el('p', 'wx-media');
+    m.appendChild(el('b', '', '图片 / 视频里看到：'));
+    m.appendChild(document.createTextNode(media));
+    card.appendChild(m);
+  }
+
+  var action = String(it.action || '').replace(/^\s+|\s+$/g, '');
+  if (action) {
+    var a = el('p', 'wx-action');
+    a.appendChild(el('b', '', '要你做什么'));
+    a.appendChild(el('span', '', action));
+    card.appendChild(a);
+  }
+
+  var foot = el('footer', 'wx-foot');
+  var bTask = el('button', 'pill pill-black' + (done === 'task' ? ' is-on' : ''), done === 'task' ? '已转待办' : '转成待办');
+  bTask.type = 'button';
+  bTask.setAttribute('data-wx-act', 'task');
+  foot.appendChild(bTask);
+  var bEx = el('button', 'pill pill-soft' + (done === 'excerpt' ? ' is-on' : ''), done === 'excerpt' ? '已存摘录' : '存进摘录');
+  bEx.type = 'button';
+  bEx.setAttribute('data-wx-act', 'excerpt');
+  foot.appendChild(bEx);
+  var bIg = el('button', 'pill pill-outline', '忽略');
+  bIg.type = 'button';
+  bIg.setAttribute('data-wx-act', 'ignore');
+  foot.appendChild(bIg);
+  card.appendChild(foot);
+  return card;
+}
+
+function wxEmptyCard(title, lines) {
+  var box = el('div', 'card wx-empty');
+  box.appendChild(el('b', '', title));
+  for (var i = 0; i < lines.length; i++) box.appendChild(el('span', '', lines[i]));
+  return box;
+}
+
+function renderWx() {
+  if (!dom.wxList) return;
+
+  var items = ui.ready ? wxVisibleItems() : [];
+  var counts = { urgent: 0, important: 0, normal: 0 };
+  for (var i = 0; i < items.length; i++) {
+    if (counts[items[i].level] !== undefined) counts[items[i].level] += 1;
+  }
+  if (dom.wxCountAll) dom.wxCountAll.textContent = String(items.length);
+  if (dom.wxCountUrgent) dom.wxCountUrgent.textContent = String(counts.urgent);
+  if (dom.wxCountImportant) dom.wxCountImportant.textContent = String(counts.important);
+  if (dom.wxCountNormal) dom.wxCountNormal.textContent = String(counts.normal);
+  if (dom.wxCountNoise) dom.wxCountNoise.textContent = String(Number(wx.meta && wx.meta.noiseToday) || 0);
+
+  var tabs = dom.wxTabs ? dom.wxTabs.querySelectorAll('.wx-tab') : [];
+  renderWxBadge();
+  for (i = 0; i < tabs.length; i++) {
+    var on = tabs[i].getAttribute('data-wx-tab') === wx.tab;
+    tabs[i].classList.toggle('is-active', on);
+    tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+  }
+  if (dom.wxRefresh) dom.wxRefresh.classList.toggle('is-busy', !!wx.loading);
+  if (dom.wxRefresh) dom.wxRefresh.disabled = !!wx.loading;
+
+  var status = '';
+  if (!ui.ready) status = '解锁后显示';
+  else if (wx.error === 'no-sync') status = '这台设备还没有连接同步';
+  else if (wx.error === 'mismatch') status = '口令和电脑端对不上';
+  else if (wx.error) status = '读取失败 · 稍后再试';
+  else if (wx.loading && !wx.loaded) status = '正在读取…';
+  else if (!wx.cipher) status = '还没收到电脑端消息';
+  else {
+    var upd = fmtWxUpdated(wx.meta && wx.meta.updatedAt);
+    status = upd || '已连接电脑端';
+    if (wx.meta && wx.meta.source) status = String(wx.meta.source) + ' · ' + status;
+  }
+  if (dom.wxStatus) dom.wxStatus.textContent = status;
+
+  clearNode(dom.wxList);
+
+  if (!ui.ready) {
+    dom.wxList.appendChild(wxEmptyCard('解锁后显示', ['输入口令进入工作台后，这里才会显示微信消息。']));
+    return;
+  }
+
+  if (wx.tab === 'noise') {
+    var noiseToday = Number(wx.meta && wx.meta.noiseToday) || 0;
+    dom.wxList.appendChild(wxEmptyCard('噪音消息不保存', [
+      '群里的闲聊、广告、营销号和「好的 / 收到」这类，只在电脑端数一下，不写进云端。',
+      '今天已过滤 ' + noiseToday + ' 条噪音。'
+    ]));
+    return;
+  }
+
+  var list = [];
+  for (i = 0; i < items.length; i++) {
+    if (wx.tab === 'all' || items[i].level === wx.tab) list.push(items[i]);
+  }
+
+  if (!list.length) {
+    if (wx.error === 'mismatch') {
+      dom.wxList.appendChild(wxEmptyCard('读不出这些消息', ['这个文件是用另一个口令加密的。请确认工作台和电脑端采集工具用的是同一个口令。']));
+    } else if (!wx.cipher) {
+      var box = wxEmptyCard('还没有微信消息', [
+        '电脑上的采集工具还没把消息写进来。',
+        '在电脑上运行采集工具，并保持微信登录，消息就会出现在这里。'
+      ]);
+      dom.wxList.appendChild(box);
+    } else if (wx.tab === 'all') {
+      dom.wxList.appendChild(wxEmptyCard('暂时没有消息', ['电脑端微信收到新消息后，会自动分级放到这里；只保留最近 7 天。']));
+    } else {
+      dom.wxList.appendChild(wxEmptyCard('暂时没有' + WX_LABEL[wx.tab] + '消息', ['换一个标签看看，或者等电脑端的新消息。']));
+    }
+    return;
+  }
+
+  var frag = document.createDocumentFragment();
+  for (i = 0; i < list.length; i++) frag.appendChild(buildWxCard(list[i]));
+  dom.wxList.appendChild(frag);
+}
+
 /* ================= avatar (stored encrypted in profile, synced across devices) ================= */
 
 var AVATAR_PLACEHOLDER = '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#2c5a3f"/><ellipse cx="12.4" cy="9.6" rx="2.1" ry="4.8" fill="#f5faf1" transform="rotate(-9 12.4 9.6)"/><ellipse cx="19.6" cy="9.6" rx="2.1" ry="4.8" fill="#f5faf1" transform="rotate(9 19.6 9.6)"/><ellipse cx="16" cy="18.6" rx="7.6" ry="6.9" fill="#f5faf1"/><circle cx="13.2" cy="17.6" r="1.15" fill="#1c2b21"/><circle cx="18.8" cy="17.6" r="1.15" fill="#1c2b21"/><path d="M14.7 20.5q1.3 1.2 2.6 0" fill="none" stroke="#1c2b21" stroke-width="1" stroke-linecap="round"/></svg>';
@@ -2941,6 +3837,8 @@ function renderAll() {
   renderReview();
   renderMoney();
   renderExpenses();
+  renderWx();
+  renderWxBadge();
   renderSync();
 }
 
@@ -2971,9 +3869,14 @@ function setView(name, opts) {
   if (name === 'review') loadReviewEditor(todayKey());
   closeDrawer();
   if (!opts || !opts.silent) {
-    try { window.history.replaceState(null, '', '#/' + name); } catch (err) { /* file:// may refuse */ }
+    try { window.history.replaceState(null, '', name === 'wechat' ? '#/wechat/' + wx.tab : '#/' + name); } catch (err) { /* file:// may refuse */ }
   }
   window.scrollTo(0, 0);
+  if (name === 'wechat' && ui.ready) {
+    renderWx();
+    window.setTimeout(markWxSeen, 700);
+    refreshWx();
+  }
 }
 
 function onMenuToggle() {
@@ -3262,7 +4165,10 @@ function bindLiveSync() {
     if (e && e.persisted) requestSync();
   });
   window.setInterval(function () {
-    if (!document.hidden && !vault.locked && canSync()) requestSync();
+    if (!document.hidden && !vault.locked && canSync()) {
+      requestSync();
+      refreshWx();
+    }
   }, 45000);
 }
 
@@ -3336,15 +4242,20 @@ function finishUnlock() {
   setChromeUnlocked(true);
   deriveCollections();
   applyTheme(currentTheme());
-  if (ui.view === 'home') {
-    try {
-      var h = String(window.location.hash || '').replace(/^#\/?/, '');
-      if (VIEWS.indexOf(h) !== -1) setView(h, { silent: true });
-    } catch (err) { /* ignore */ }
-  }
+  applyHash();
   renderAll();
   persistLocal();
   loadReviewEditor(todayKey());
+  primeWxFromCache().then(function () { renderWx(); refreshWx(); });
+}
+
+/* #/wechat/urgent 这类地址：打开对应页并选好标签（桌面小挂件点进来就是这里） */
+function applyHash() {
+  var h = String(window.location.hash || '').replace(/^#\/?/, '');
+  var parts = h.split('/');
+  var view = parts[0] || '';
+  if (view === 'wechat' && parts[1] && WX_TABS.indexOf(parts[1]) !== -1) wx.tab = parts[1];
+  if (VIEWS.indexOf(view) !== -1 && (view !== ui.view || parts[1])) setView(view, { silent: true });
 }
 
 /* Second device: decrypt everything that came back from the gist, then adopt it as this device's vault. */
@@ -3565,6 +4476,12 @@ function lockVault() {
   vault.pass = '';
   vault.remember = false;
   vault.items = {};
+  wx.items = [];
+  wx.meta = {};
+  wx.cipher = null;
+  wx.loaded = false;
+  wx.error = '';
+  wx.seq += 1;
   ui.ready = false;
   deriveCollections();
   persistLocal();
@@ -3802,7 +4719,7 @@ function updateSheetState() {
   if (vault.locked) {
     parts.push('已锁定');
   } else {
-    parts.push('待办 ' + state.tasks.length + ' · 摘录 ' + state.excerpts.length + ' · 收藏 ' + state.links.length + ' · 书 ' + state.books.length + ' · 消费 ' + state.expenses.length);
+    parts.push('待办 ' + state.tasks.length + ' · 摘录 ' + state.excerpts.length + ' · 收藏 ' + state.links.length + ' · 书 ' + state.books.length + ' · 消费 ' + state.expenses.length + ' · 微信 ' + (wx.loaded ? wxVisibleItems().length : 0));
     if (!canSync()) parts.push('还没有连接同步');
     else if (syncState.active > 0) parts.push('正在同步…');
     else if (syncState.error) parts.push('上次同步失败，内容已存在本机');
@@ -3866,8 +4783,7 @@ function bindNav() {
   });
   window.addEventListener('hashchange', function () {
     if (!ui.ready) return;
-    var h = String(window.location.hash || '').replace(/^#\/?/, '');
-    if (VIEWS.indexOf(h) !== -1 && h !== ui.view) setView(h, { silent: true });
+    applyHash();
   });
 }
 
@@ -3928,6 +4844,41 @@ function bindModules() {
 
   /* expenses */
   if (dom.expenseForm) dom.expenseForm.addEventListener('submit', onExpenseSubmit);
+
+  /* wechat messages */
+  if (dom.wxTabs) {
+    dom.wxTabs.addEventListener('click', function (e) {
+      var node = e.target;
+      while (node && node !== dom.wxTabs && !node.getAttribute('data-wx-tab')) node = node.parentNode;
+      if (!node || node === dom.wxTabs) return;
+      setWxTab(node.getAttribute('data-wx-tab'));
+    });
+  }
+  if (dom.wxList) {
+    dom.wxList.addEventListener('click', function (e) {
+      var node = e.target;
+      while (node && node !== dom.wxList && !node.getAttribute('data-wx-act')) node = node.parentNode;
+      if (!node || node === dom.wxList) return;
+      var act = node.getAttribute('data-wx-act');
+      var card = node;
+      while (card && card !== dom.wxList && !card.getAttribute('data-wx-id')) card = card.parentNode;
+      if (!card || card === dom.wxList) return;
+      var id = card.getAttribute('data-wx-id');
+      var it = null;
+      for (var i = 0; i < wx.items.length; i++) { if (wx.items[i] && wx.items[i].id === id) { it = wx.items[i]; break; } }
+      if (!it) return;
+      if (act === 'task') wxToTask(it);
+      else if (act === 'excerpt') wxToExcerpt(it);
+      else if (act === 'ignore') wxIgnore(it);
+    });
+  }
+  if (dom.wxRefresh) {
+    dom.wxRefresh.addEventListener('click', function () {
+      if (!ui.ready) { toast('先解锁工作台'); return; }
+      refreshWx();
+      toast('正在刷新微信消息…');
+    });
+  }
 
   /* topbar border on scroll */
   window.addEventListener('scroll', function () {
@@ -4033,6 +4984,8 @@ function cacheDom() {
     'moneyForm', 'moneyInput', 'moneySave', 'moneyList', 'moneyCount',
     'expenseForm', 'expenseAmount', 'expenseItem', 'expenseSave', 'expenseList', 'expenseSummary',
     'expenseToday', 'expenseMonth', 'expenseCount',
+    'wxTabs', 'wxList', 'wxStatus', 'wxRefresh', 'wxDot',
+    'wxCountAll', 'wxCountUrgent', 'wxCountImportant', 'wxCountNormal', 'wxCountNoise',
     'installTip', 'installTipClose', 'toast', 'avatarFile',
     'gate', 'gateCheck', 'gateCheckText', 'gateWelcome', 'gateNewBtn', 'gateConnectBtn', 'gateRestoreLink', 'gateFile',
     'gateCreate', 'gatePass1', 'gatePass2', 'gateRemember1', 'gateToken1', 'gateError1', 'gateCreateBtn', 'gateCreateBack',
@@ -4059,6 +5012,7 @@ function init() {
 
   syncCfg = loadSyncCfg();
   loadCache();
+  loadWxLocal();
   deriveCollections();
   ui.ready = false;
   setChromeUnlocked(false);
