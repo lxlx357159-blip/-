@@ -618,6 +618,50 @@ body[data-side="closed"] .side { display: none; }
 .day-add .field { flex: 1; }
 .task-list.plain { margin-top: 18px; }
 
+/* ================= 首页迷你待办日历 ================= */
+
+.mini-cal-card { margin-top: 12px; padding: 16px 16px 14px; }
+.mini-cal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.mini-cal-navs { display: flex; align-items: center; gap: 4px; }
+.mini-nav {
+  width: 30px; height: 30px; padding: 0;
+  border: 0; border-radius: 10px;
+  background: transparent; color: var(--muted);
+  font-size: 20px; line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.mini-nav:hover { background: var(--soft); color: var(--ink); }
+.mini-cal-title { margin: 0 2px; font-family: var(--mono); font-size: 15px; font-weight: 700; letter-spacing: 0.01em; }
+.mini-today { height: 30px; padding: 0 12px; font-size: 12px; }
+.mini-cal-week { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); padding: 10px 0 6px; }
+.mini-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px 0; }
+.mini-cell {
+  position: relative;
+  height: 40px; padding: 0;
+  border: 0; border-radius: 11px;
+  background: transparent; color: var(--ink);
+  font-family: var(--mono); font-size: 12.5px; font-weight: 600; line-height: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.mini-cell .d { font-size: 12.5px; font-weight: 700; }
+.mini-cell:hover { background: var(--soft); }
+.mini-cell.out { color: var(--faint); font-weight: 500; }
+/* 有待办的日子：整格天蓝 + 「N件」，和日历页同款视觉 */
+.mini-cell.has-task { background: var(--sky); color: var(--sky-ink); }
+.mini-cell.has-task:hover { background: var(--sky-hover); }
+.mini-cell.sel { background: var(--soft-2); color: var(--ink); outline: 2px solid var(--sky-ring); outline-offset: 1px; }
+.mini-cell.sel.has-task { background: var(--sky); color: var(--sky-ink); }
+.mini-cell.today .d { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+.mini-count { font-family: inherit; font-size: 9.5px; font-weight: 600; white-space: nowrap; }
+.mini-cell.has-task .mini-count { color: var(--sky-ink); opacity: 0.85; }
+
+.mini-day { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.mini-day-label { margin: 0 0 4px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.mini-task-list .t-row { padding: 9px 0; gap: 10px; }
+.mini-task-list .t-row:first-child { padding-top: 2px; }
+.mini-task-list .empty-row { padding: 10px 0 6px; }
+
 /* ================= tasks ================= */
 
 .task-add-card { display: flex; gap: 12px; align-items: center; padding: 14px; }
@@ -1111,6 +1155,10 @@ html[data-theme="dark"] {
   .cal-cell { height: 50px; font-size: 12.5px; }
   .cal-cell .d { font-size: 13.5px; }
   .cal-count { font-size: 9.5px; }
+  .mini-cal-card { padding: 14px 10px 12px; }
+  .mini-cell { height: 36px; border-radius: 10px; }
+  .mini-cell .d { font-size: 12px; }
+  .mini-count { font-size: 9px; }
   .dash-sec { margin-top: 24px; }
   .sec-title { font-size: 18px; }
   .money-add { padding: 10px 10px 10px 14px; gap: 8px; }
@@ -1687,16 +1735,33 @@ html[data-theme="dark"] .gate-error { background: rgba(255, 138, 128, 0.12); }
           <button type="button" class="pill pill-black" id="checkinBtn">打卡签到</button>
         </div>
 
-        <!-- 待办：只快速添加，写下的在日历里看 -->
+        <!-- 待办：快速添加 + 迷你日历，一进首页就能看见 -->
         <section class="dash-sec" aria-labelledby="secTasks">
           <div class="sec-head">
             <h2 class="sec-title" id="secTasks">待办</h2>
-            <span class="sec-meta">加到今天 · 在日历里查看</span>
+            <span class="sec-meta">加到今天 · 日历里也能看</span>
           </div>
           <form class="card task-add-card" id="taskForm" autocomplete="off">
             <input id="taskInput" class="field task-input" type="text" maxlength="120" placeholder="写下要做的事，按回车添加" aria-label="待办内容">
             <button type="submit" class="pill pill-black" id="taskAddBtn">添加</button>
           </form>
+
+          <div class="card mini-cal-card" aria-label="待办日历">
+            <div class="mini-cal-head">
+              <div class="mini-cal-navs">
+                <button type="button" class="mini-nav" id="miniCalPrev" aria-label="上个月">‹</button>
+                <p class="mini-cal-title" id="miniCalTitle">—</p>
+                <button type="button" class="mini-nav" id="miniCalNext" aria-label="下个月">›</button>
+              </div>
+              <button type="button" class="pill pill-outline mini-today" id="miniCalToday">今天</button>
+            </div>
+            <div class="mini-cal-week" aria-hidden="true"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+            <div class="mini-cal-grid" id="miniCalGrid"></div>
+            <div class="mini-day">
+              <p class="mini-day-label" id="miniDayLabel">—</p>
+              <ul class="task-list plain mini-task-list" id="miniTaskList"></ul>
+            </div>
+          </div>
         </section>
 
         <!-- 收藏夹：快速添加 -->
@@ -2310,6 +2375,7 @@ var ui = {
   ready: false,
   view: 'home',
   calY: 0, calM: 0, calSel: '',
+  miniY: 0, miniM: 0, miniSel: '',
   editorDate: ''
 };
 var dom = {};
@@ -2881,6 +2947,93 @@ function onCalAddSubmit(e) {
   dom.calAddForm.hidden = true;
   touchItem(item);
   toast('已添加到 ' + ui.calSel);
+}
+
+/* ================= 首页迷你待办日历 ================= */
+
+function renderMiniCal() {
+  if (!dom.miniCalGrid) return;
+  if (!ui.miniY) {
+    var now = new Date();
+    ui.miniY = now.getFullYear();
+    ui.miniM = now.getMonth();
+    ui.miniSel = todayKey();
+  }
+  dom.miniCalTitle.textContent = ui.miniY + '年' + (ui.miniM + 1) + '月';
+  clearNode(dom.miniCalGrid);
+
+  var first = new Date(ui.miniY, ui.miniM, 1).getDay();
+  var today = todayKey();
+  var dots = tasksByDateMap();
+  var frag = document.createDocumentFragment();
+  for (var i = 0; i < 42; i++) {
+    var d = new Date(ui.miniY, ui.miniM, i - first + 1);
+    var key = toLocalKey(d);
+    var inMonth = d.getMonth() === ui.miniM;
+    var count = inMonth ? (dots[key] || 0) : 0;
+    var cls = 'mini-cell';
+    if (!inMonth) cls += ' out';
+    if (count > 0) cls += ' has-task';
+    if (key === ui.miniSel) cls += ' sel';
+    if (key === today) cls += ' today';
+    var btn = el('button', cls);
+    btn.type = 'button';
+    btn.setAttribute('data-key', key);
+    btn.setAttribute('aria-label', key + (count > 0 ? '，有 ' + count + ' 件事' : ''));
+    btn.appendChild(el('span', 'd', pad2(d.getDate())));
+    if (count > 0) {
+      btn.appendChild(el('span', 'mini-count', count + '件'));
+      btn.setAttribute('title', count + ' 件事');
+    }
+    frag.appendChild(btn);
+  }
+  dom.miniCalGrid.appendChild(frag);
+  renderMiniDay();
+}
+
+function renderMiniDay() {
+  if (!dom.miniTaskList) return;
+  var parts = ui.miniSel.split('-');
+  var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+  var week = '日一二三四五六'.charAt(d.getDay());
+  var label = Number(parts[1]) + '月' + Number(parts[2]) + '日 · ' + (ui.miniSel === todayKey() ? '今天的待办' : '周' + week);
+  if (dom.miniDayLabel) dom.miniDayLabel.textContent = label;
+  clearNode(dom.miniTaskList);
+  if (!ui.ready) {
+    var locked = el('li', 'empty-row');
+    locked.appendChild(el('b', '', '解锁后可以看到这天的待办'));
+    dom.miniTaskList.appendChild(locked);
+    return;
+  }
+  var items = tasksOn(ui.miniSel);
+  if (!items.length) {
+    var empty = el('li', 'empty-row');
+    empty.appendChild(el('b', '', ui.miniSel === todayKey() ? '今天还没有待办' : '这一天还没有待办'));
+    empty.appendChild(document.createTextNode(ui.miniSel === todayKey() ? '在上面写下一件要做的事。' : '点上面的输入框选好日子再加。'));
+    dom.miniTaskList.appendChild(empty);
+    return;
+  }
+  var frag = document.createDocumentFragment();
+  for (var i = 0; i < items.length; i++) frag.appendChild(buildTaskRow(items[i], true));
+  dom.miniTaskList.appendChild(frag);
+}
+
+function shiftMiniMonth(delta) {
+  var m = ui.miniM + delta;
+  var y = ui.miniY;
+  while (m < 0) { m += 12; y -= 1; }
+  while (m > 11) { m -= 12; y += 1; }
+  ui.miniM = m;
+  ui.miniY = y;
+  renderMiniCal();
+}
+
+function onMiniToday() {
+  var now = new Date();
+  ui.miniY = now.getFullYear();
+  ui.miniM = now.getMonth();
+  ui.miniSel = todayKey();
+  renderMiniCal();
 }
 
 /* ================= links (收藏夹) ================= */
@@ -3945,6 +4098,7 @@ function renderChrome() {
 function renderAll() {
   renderChrome();
   renderCalendar();
+  renderMiniCal();
   renderLinks();
   renderExcerpts();
   renderBooks();
@@ -4947,6 +5101,20 @@ function bindModules() {
   }
   if (dom.calAddForm) dom.calAddForm.addEventListener('submit', onCalAddSubmit);
 
+  /* mini calendar (首页) */
+  if (dom.miniCalPrev) dom.miniCalPrev.addEventListener('click', function () { shiftMiniMonth(-1); });
+  if (dom.miniCalNext) dom.miniCalNext.addEventListener('click', function () { shiftMiniMonth(1); });
+  if (dom.miniCalToday) dom.miniCalToday.addEventListener('click', onMiniToday);
+  if (dom.miniCalGrid) {
+    dom.miniCalGrid.addEventListener('click', function (e) {
+      var node = e.target;
+      while (node && node !== dom.miniCalGrid && !node.getAttribute('data-key')) node = node.parentNode;
+      if (!node || node === dom.miniCalGrid) return;
+      ui.miniSel = node.getAttribute('data-key');
+      renderMiniCal();
+    });
+  }
+
   /* links */
   if (dom.linkForm) dom.linkForm.addEventListener('submit', onLinkSubmit);
 
@@ -5122,6 +5290,7 @@ function cacheDom() {
     'calMonthTitle', 'calPrev', 'calNext', 'calToday', 'calGrid', 'calSelDate', 'calAddToggle', 'calAddForm',
     'calTaskInput', 'calTaskAddBtn', 'calTaskList',
     'taskForm', 'taskInput', 'taskAddBtn',
+    'miniCalTitle', 'miniCalPrev', 'miniCalNext', 'miniCalToday', 'miniCalGrid', 'miniDayLabel', 'miniTaskList',
     'linkForm', 'linkInput', 'linkAddBtn', 'linkList', 'linkStatus',
     'excerptForm', 'excerptInput', 'excerptSource', 'excerptSaveBtn', 'excerptList',
     'bookForm', 'bookTitle', 'bookAuthor', 'bookAddBtn', 'bookList',
